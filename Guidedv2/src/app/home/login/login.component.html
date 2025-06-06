@@ -1,0 +1,59 @@
+<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center py-4">
+  <!-- Brand Section -->
+  <div class="mb-4">
+    <img src="assets/Logo-01.png" alt="GUIDED Logo" style="max-width: 250px; width: 100%;" />
+  </div>
+
+  <!-- Login Form Section -->
+  <div class="card shadow-sm w-100" style="max-width: 400px;">
+    <div class="card-body border-0 p-5">
+      <h2 class="text-center mb-2">Welcome Back</h2>
+      <p class="text-center text-muted mb-4">Please login to continue</p>
+
+      <form #loginForm="ngForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="usernameOrEmail" class="form-label">Username or Email</label>
+          <input
+            type="text"
+            id="usernameOrEmail"
+            name="usernameOrEmail"
+            class="form-control"
+            placeholder="Enter your username or email"
+            [(ngModel)]="loginData.usernameOrEmail"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            [(ngModel)]="loginData.password"
+            required
+          />
+        </div>
+        <div *ngIf="errormessage" class="alert alert-danger py-2 text-center mb-3">
+          {{ errormessage }}
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary w-100 mb-2"
+          [disabled]="loginForm.invalid"
+        >
+          Login
+        </button>
+        <div class="text-center mb-2">
+          <small>
+            Forgot Password? <a routerLink="/forgot-password">Click here</a>
+          </small>
+        </div>
+        <div class="text-center">
+          <a routerLink="/home" class="text-decoration-none">Back to Homepage</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

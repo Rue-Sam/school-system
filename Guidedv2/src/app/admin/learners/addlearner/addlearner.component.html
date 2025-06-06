@@ -1,0 +1,228 @@
+<div class="container py-4">
+    <h2>Add Learner Profile</h2>
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white rounded-top custom-card-header">
+            <h4 class="mb-0 text-white">Personal Information</h4>
+        </div>
+        <div class="card-body p-4">
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <label class="form-label text-muted">First Name:</label>
+                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.firstName"
+                            name="firstName" placeholder="Learner's First Name" required />
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Last Name:</label>
+                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.lastName"
+                            name="lastName" placeholder="Learner's Last Name" required />
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0 d-flex align-items-center">
+                        <div class="input-group date-pill">
+                            <label class="form-label text-muted align-items-center">Date of Birth:</label>
+                            <input type="date" class="form-control rounded-pill ps-4"
+                                [(ngModel)]="newLearner.dateOfBirth" name="dateOfBirth" [max]="today" />
+                            <span
+                                class="btn btn-search rounded-circle ms-n5 d-flex align-items-center justify-content-center"
+                                style="pointer-events: none;">
+                                <i class="fa fa-calendar"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">Address:</label>
+                    <input type="text" class="form-control-underline" [(ngModel)]="newLearner.address"
+                        placeholder="123 Main St, Apt 4B" name="address">
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Gender:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.gender"
+                            name="gender" required>
+                            <option value="" disabled selected required>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Home Language:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.homeLanguage"
+                            name="homeLanguage" required>
+                            <option value="" disabled>Select Home Language</option>
+                            <option value="isiXhosa">isiXhosa</option>
+                            <option value="isiZulu">isiZulu</option>
+                            <option value="Ndebele">Ndebele</option>
+                            <option value="Sesotho">Sesotho</option>
+                            <option value="Setswana">Setswana</option>
+                            <option value="Xitsonga">Xitsonga</option>
+                            <option value="Tshivenda">Tshivenda</option>
+                            <option value="English">English</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Curriculum:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.curriculum"
+                            name="curriculum" required>
+                            <option value="" disabled selected required>Select Curriculum</option>
+                            <option value="Male">CAPS</option>
+                            <option value="Female">dCAPS</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Class:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.classId"
+                            name="classId" required>
+                            <option [ngValue]="null" disabled>Select Class</option>
+                            <option [ngValue]="1">1</option>
+                            <option [ngValue]="2">2</option>
+                            <option [ngValue]="3">3</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <br />
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white rounded-top custom-card-header">
+            <h4 class="mb-0 text-white">Account Information</h4>
+        </div>
+        <div class="card-body p-4">
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Username:</label>
+                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.userName"
+                            name="userName" placeholder="Enter username" required />
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <label class="form-label text-muted">E-mail:</label>
+                        <input type="email" class="form-control-underline" [(ngModel)]="newLearner.email" name="email"
+                            placeholder="Learner's E-mail" required />
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0 d-flex align-items-center">
+                        <label class="form-label text-muted">Status:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.statusId"
+                            name="statusId" required>
+                            <option [ngValue]="null" disabled selected required>Select Gender</option>
+                            <option [ngValue]="1">Active</option>
+                            <option [ngValue]="2">Deactivated</option>
+                        </select>
+                    </div>
+                    
+                </div>
+            </form>
+        </div>
+    </div>
+    <br />
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white rounded-top custom-card-header">
+            <h4 class="mb-0 text-white">Diagnosis Information</h4>
+        </div>
+        <div class="card-body p-4">
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Name:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.name"
+                            name="diagnosisName" required>
+                            <option value="" disabled selected required>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Mobility:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.mobility"
+                            name="diagnosisMobility" required>
+                            <option value="" disabled>Select Home Language</option>
+                            <option value="isiXhosa">isiXhosa</option>
+                            <option value="isiZulu">isiZulu</option>
+                            <option value="Ndebele">Ndebele</option>
+                            <option value="Sesotho">Sesotho</option>
+                            <option value="Setswana">Setswana</option>
+                            <option value="Xitsonga">Xitsonga</option>
+                            <option value="Tshivenda">Tshivenda</option>
+                            <option value="English">English</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Onset:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.onSet"
+                            name="diagnosisOnset" required>
+                            <option value="" disabled selected required>Select Curriculum</option>
+                            <option value="Male">CAPS</option>
+                            <option value="Female">dCAPS</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Communication Type:</label>
+                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.communicationType"
+                            name="diagnosisCommunication" required>
+                            <option value="" disabled selected required>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <br />
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white rounded-top custom-card-header">
+            <h4 class="mb-0 text-white">Guardian Information</h4>
+        </div>
+        <div class="card-body p-4">
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Name:</label>
+                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.guardian.name"
+                            name="guardianName" placeholder="Guardian's Name" required />
+                    </div>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Occupation:</label>
+                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.guardian.occupation"
+                            name="guardianOcc" placeholder="Guardian's occupation" required />
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Physical Address:</label>
+                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.guardian.physicalAddress"
+                            placeholder="123 Main St, Apt 4B" name="guardianPhysical" required>
+                    </div>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Postal Address:</label>
+                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.guardian.postalAddress"
+                            placeholder="P.O. Box 1234, City, 0000" name="guardianPostal" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Cell Number:</label>
+                        <input type="tel" class="form-control-underline" [(ngModel)]="newLearner.guardian.cellPhoneNumber"
+                            placeholder="08123456789" name="guardianCell" required>
+                    </div>
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted">Work Phone:</label>
+                        <input type="tel" class="form-control-underline" [(ngModel)]="newLearner.guardian.workPhoneNumber"
+                            placeholder="03123456789" name="guardianWork" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end p-5">
+        <button type="submit" class="btn btn-primary px-4">Update Profile</button>
+    </div>
+</div>

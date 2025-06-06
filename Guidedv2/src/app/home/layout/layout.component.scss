@@ -1,0 +1,160 @@
+.container-fluid {
+  padding: 0;
+}
+.login-section {
+  display: flex;
+  width: 20%;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.login-section span {
+  margin-right: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-pill {
+  display: flex;
+  align-items: center;
+  margin-right: 0;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #003C5C;
+  color: white;
+  padding: 1.5rem 5rem;
+  border-radius: 50px 0px 0px 50px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+
+  i {
+    font-size: 1.2rem;
+    color: white;
+  }
+
+  span {
+    color: white;
+  }
+
+  &:hover {
+    background-color: #5A7B92;
+  }
+}
+
+.login-pill-mobile {
+  border-radius: 50px;
+  width: auto;
+  background-color: #003C5C;
+  color: white;
+  text-decoration: none;
+  gap: 0.5rem;
+  float: left;
+  
+}
+
+.custom-toggler {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #003C5C;
+  border: none;
+  position: relative;
+  z-index: 1051;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hamburger lines */
+.custom-toggler .bar {
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background-color: white;
+  border-radius: 1px;
+  transition: 0.4s ease;
+}
+
+.custom-toggler .bar1 {
+  top: 14px;
+}
+
+.custom-toggler .bar2 {
+  top: 22px;
+}
+
+.custom-toggler .bar3 {
+  top: 30px;
+}
+
+/* Animate to X when expanded */
+.custom-toggler[aria-expanded="true"] .bar1 {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.custom-toggler[aria-expanded="true"] .bar2 {
+  opacity: 0;
+}
+
+.custom-toggler[aria-expanded="true"] .bar3 {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+@media (max-width: 991.98px) { // Bootstrap lg breakpoint
+  #navbarSupportedContent {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: 70vw;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    z-index: 1050;
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    /* Remove display: flex here! */
+    display: none; // fallback, will be overridden by Bootstrap
+  }
+  #navbarSupportedContent.show {
+    display: flex; // Only show when toggled
+  }
+  .navbar-nav {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 0;
+  }
+  .navbar-collapse {
+    justify-content: center !important;
+  }
+  .login-pill-mobile {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    width: auto;
+    border-radius: 50px;
+    padding: 0.5rem 2rem;
+    background-color: #003C5C;
+    color: white;
+    text-decoration: none;
+  }
+}
+
+.transition-navbar {
+  transition: background-color 0.3s, box-shadow 0.3s;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.navbar.scrolled {
+  background-color: whitesmoke !important; // or your preferred color
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  height: 60px;
+}

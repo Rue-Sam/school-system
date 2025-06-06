@@ -1,1 +1,69 @@
-<p>layout works!</p>
+<header>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-light transition-navbar"
+         [class.scrolled]="isScrolled"
+         id="mainNavbar">
+        <div class="container position-relative">
+            <!-- Brand -->
+            <a class="navbar-brand" href="#">
+                <img src="assets/logo-school.png" height="60px" alt="Guided">
+            </a>
+
+            <!-- Toggler -->
+            <button class="navbar-toggler custom-toggler collapsed d-lg-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+            </button>
+
+            <!-- Collapsible Content -->
+            <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+                <ul class="navbar-nav gap-4">
+                    <li class="nav-item"><a class="nav-link" routerLink="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" routerLink="about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" routerLink="services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" routerLink="contact">Contact</a></li>
+                </ul>
+                <div class="d-block d-lg-none text-center mt-3">
+                    <a routerLink="login" class="login-pill-mobile text-white rounded-pill">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Login Section -->
+        </div>
+        <div class="login-section d-none d-lg-flex">
+            <a routerLink="login" class="login-pill">
+                <i class="fas fa-user-circle"></i>
+                <span>Log In</span>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<!-- </nav>
+  <img src="assets/logo-school.png" alt="Site Logo" class="nav-logo" />
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a routerLink="/about-us">About Us</a>
+    <a href="#">Admissions</a>
+    <a href="#">Contact Us</a>
+    <a routerLink="/teacher-dashboard">Teacher Dashboard</a>
+    <a routerLink="/nurse-dashboard">Nurse Dashboard</a>
+    <a routerLink="/admin-dashboard">Admin Dashboard</a>
+  </nav> -->
+
+<!-- <div class="login-section">
+    <a routerLink="/login" class="login-pill">
+      <i class="fas fa-user-circle"></i>
+      <span>Log In</span>
+    </a>
+  </div> -->
+
+<main class="container-fluid"> <!-- style="max-width: 100vw; overflow-x: hidden;"> -->
+    <router-outlet></router-outlet>
+</main>
