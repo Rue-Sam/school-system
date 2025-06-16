@@ -21,18 +21,20 @@
           <i class="fa-solid fa-user-plus fa-2x mb-1"></i>
           <span>Add</span>
         </button>
-        <button title="Update Learner" (click)="onPreviewUpdate(selectedLearner)" [disabled]="!selectedLearner"
-          class="btn p-0 d-flex flex-column align-items-center text-secondary">
+        
+        <!-- <button title="Update Learner" (click)="onPreviewUpdate(selectedLearner) [disabled]="!selectedLearner" -->
+         <button title="Update Learner" (click)="onPreviewUpdate(selectedLearner)" [disabled]="!selectedLearner" 
+          class="btn p-0 d-flex flex-column align-items-center">
           <i class="fa-solid fa-user-pen fa-2x mb-1"></i>
           <span>Update</span>
         </button>
         <button title="Deactivate Learner" (click)="onDeactivate(selectedLearner)" [disabled]="!selectedLearner"
-          class="btn p-0 d-flex flex-column align-items-center text-secondary">
+          class="btn p-0 d-flex flex-column align-items-center">
           <i class="fa-solid fa-user-slash fa-2x mb-1"></i>
           <span>Deactivate</span>
         </button>
         <button title="Delete Learner" (click)="onDelete(selectedLearner)" [disabled]="!selectedLearner"
-          class="btn p-0 d-flex flex-column align-items-center text-secondary">
+          class="btn p-0 d-flex flex-column align-items-center">
           <i class="fa-solid fa-user-xmark fa-2x mb-1"></i>
           <span>Delete</span>
         </button>
@@ -65,7 +67,7 @@
       <button (click)="applyFilter()" class="btn btn-primary">Apply</button>
     </div>
     <div class="col-auto">
-      <button (click)="resetFilters()" class="btn btn-secondary">Reset</button>
+      <button (click)="resetFilters()" class="btn btn-primary">Reset</button>
     </div>
   </div>
 
@@ -117,7 +119,7 @@
             {{ l.statusId === 1 ? 'Active' : 'Deactivated' }}
           </td>
           <td>
-            <button class="btn btn-link btn-sm p-0" (click)="viewMedicalFile(l)">View Medical File</button>
+            <button class="btn p-2 btn-primary" (click)="viewMedicalFile(l)">View Medical File</button>
           </td>
         </tr>
       </tbody>

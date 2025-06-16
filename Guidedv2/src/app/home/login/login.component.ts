@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { LoginDto } from '../../models/user';
+import { LoginDto, Learner, Employee } from '../../models/user';
 import { UserService } from '../../services/user.service';
 import Swal from 'sweetalert2';
+import { LearnerService } from '../../services/learner.service';
+import { EmployeeService } from '../../services/employee.service';
 
 @Component({
   selector: 'app-login',
@@ -17,11 +19,16 @@ export class LoginComponent {
     password: ''
   };
 
+  loggedlearner: Learner | null = null;
+  loggedEmployee: Employee | null = null;
+
   errormessage = '';
 
   constructor(
     private userService: UserService,
-    private router: Router
+    private router: Router,
+    private learnerService: LearnerService,
+    private employeeService: EmployeeService
   ) { }
 
   onSubmit() {
@@ -29,32 +36,46 @@ export class LoginComponent {
       next: (response) => {
         this.userService.saveToken(response.token);
         this.userService.saveUser(response.user);
-        console.log('Login successful, Role:', response.user?.roles?.[0]); // Log the token
-        const role = response.user?.roles?.[0]; // Adjust property as needed
-        console.log('User role:', role);
-        if (role === 'Admin') {
-          Swal.fire({
-            icon: 'success',
-            title: 'Login Successful',
-            text: 'Welcome to the Admin Dashboard!'
+
+        const role = response.user?.roles?.[0];
+        const userId = response.user?.id || response.user?.userId; // Adjust as needed
+
+        if (role === 'learner') {
+          this.learnerService.getLearnerById(userId).subscribe(learner => {
+            this.loggedlearner = learner;
+            localStorage.setItem('loggedlearner', JSON.stringify(learner));
+            // Navigate after storing
+            Swal.fire({
+              position: "top-end",
+              icon: 'success',
+              text: 'welcome ' + this.loggedlearner?.firstName,
+              timer: 1800, 
+              timerProgressBar: true,
+              showConfirmButton: false,
+            });
+            this.router.navigate(['guardian']);
           });
-          this.router.navigate(['/admin/dashboard']);
-        } else if (role === 'Therapist') {
-          Swal.fire({
-            icon: 'success',
-            title: 'Login Successful',
-            text: 'Welcome to the Therapist Dashboard!'
-          });
-          console.log('Therapist role detected');
-          this.router.navigate(['/therapy/dashboard']);
-        } else if (role === 'nurse') {
-          this.router.navigate(['/nurse/dashboard']);
         } else {
-          Swal.fire({
-            icon: 'question',
-            title: 'Error with account',
-            text: 'contact your admin, there is a roles error with your account'
-          }); // fallback
+          this.employeeService.getEmployeeById(userId).subscribe(employee => {
+            this.loggedEmployee = employee;
+            localStorage.setItem('loggedemployee', JSON.stringify(employee));
+            // Navigate after storing
+            Swal.fire({
+              position: "top-end",
+              icon: 'success',
+              text: 'welcome ' + this.loggedEmployee?.firstName,
+              timer: 1800, 
+              timerProgressBar: true,
+              showConfirmButton: false,
+            });
+            // Route based on role
+            if (role === 'Admin') this.router.navigate(['admin']);
+            else if (role === 'therapist') this.router.navigate(['therapist']);
+            else if (role === 'nurse') this.router.navigate(['nurse']);
+            else if (role === 'maintenance') this.router.navigate(['maintenance']);
+            else if (role === 'teacher') this.router.navigate(['teacher']);
+            else this.router.navigate(['/']);
+          });
         }
       },
       error: (error) => {
@@ -63,7 +84,6 @@ export class LoginComponent {
           title: 'Login Failed',
           text: error.error?.message || 'Invalid username or password'
         });
-        console.log('Login error:', error);
         this.errormessage = error.error?.message || 'Login failed';
       }
     });

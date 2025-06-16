@@ -168,6 +168,7 @@ export class LearnerService {
   addLearner(learner: Learner): Observable<any> {
     return this.http.post(this.apiUrl, learner, { headers: this.getHeaders() });
   }
+  
   getLearnerById(id: string): Observable<Learner> {
   const headers = new HttpHeaders().set('Authorization', `Bearer ${localStorage.getItem('jwt')}`);
   return this.http.get<Learner>(`${this.apiUrl}/${id}`, { headers });

@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { Learner } from '../../../models/user';
 import { Router } from '@angular/router';
 import { LearnerService } from '../../../services/learner.service';
+import { TherapyDiagnosis, TherapyMobility, TherapyCommunication, TherapyOnSet} from '../../../models/therapy';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-addlearner',
@@ -10,15 +12,15 @@ import { LearnerService } from '../../../services/learner.service';
   styleUrl: './addlearner.component.scss'
 })
 export class AddlearnerComponent {
-newLearner: Learner = {
+  newLearner: Learner = {
     userName: '',
-    password: '',
+    password: 'password123',
     email: '',
     profilePicture: '',
-    statusId: 1,
+    statusId: 0,
     firstName: '',
     lastName: '',
-     dateOfBirth: '', // ✅ as string
+    dateOfBirth: '', // ✅ as string
     gender: '',
     address: '',
     homeLanguage: '',
@@ -30,20 +32,25 @@ newLearner: Learner = {
   error = '';
   today = new Date().toISOString().split('T')[0];
 
+  diagnosisOptions = Object.values(TherapyDiagnosis);
+  mobilityOptions = Object.values(TherapyMobility);
+  communicationOptions = Object.values(TherapyCommunication);
+  onSetOptions = Object.values(TherapyOnSet);
+
   formatDateForApi(date: any): string {
-  return new Date(date).toISOString().split('T')[0]; // "yyyy-MM-dd"
-}
-  
+    return new Date(date).toISOString().split('T')[0]; // "yyyy-MM-dd"
+  }
+
   constructor(private learnerService: LearnerService, private router: Router) {}
-   submit(goToFile: boolean = false) {
+  submit(goToFile: boolean = false) {
     this.learnerService.addLearner(this.newLearner).subscribe({
       next: created => {
         // adjust to your API’s returned id field
         const learnerId = created.learnerId!;
         if (goToFile) {
-          this.router.navigate(['/a-learner', learnerId, 'file', 'add']);
+          this.router.navigate(['learners', learnerId, 'file', 'add']);
         } else {
-          this.router.navigate(['/a-learners']);
+          this.router.navigate(['learners']);
         }
       },
       error: err => {
@@ -54,7 +61,7 @@ newLearner: Learner = {
   }
   cancel() {
     // You can reset the form or navigate away as needed
-    this.router.navigate(['/a-learners']);
+    this.router.navigate(['learners']);
   }
 
 }
