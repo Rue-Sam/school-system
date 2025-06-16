@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Learner } from '../../../models/user';
 import { LearnerService } from '../../../services/learner.service';
 import { TherapyDiagnosis, TherapyMobility, TherapyCommunication, TherapyOnSet} from '../../../models/therapy';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-editlearner',
@@ -44,11 +45,17 @@ constructor(
   ngOnInit(): void {
     this.learnerId = this.route.snapshot.paramMap.get('id')!;
     this.learnerService.getLearnerById(this.learnerId).subscribe({
-      next: (data) => this.learner = data,
+      next: (data) => {
+        this.learner = data;
+  
+        // Format dateOfBirth to yyyy-MM-dd for the input field
+        if (this.learner.dateOfBirth) {
+          this.learner.dateOfBirth = new Date(this.learner.dateOfBirth).toISOString().split('T')[0];
+        }
+      },
       error: () => alert('Failed to load learner.')
     });
   }
-
   updateLearner() {
     if (this.learner) {
       this.learnerService.updateLearner(this.learnerId, this.learner).subscribe({

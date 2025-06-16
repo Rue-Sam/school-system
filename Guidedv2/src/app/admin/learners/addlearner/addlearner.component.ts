@@ -46,11 +46,19 @@ export class AddlearnerComponent {
     this.learnerService.addLearner(this.newLearner).subscribe({
       next: created => {
         // adjust to your API’s returned id field
+         Swal.fire({
+                      position: "top-end",
+                      icon: 'success',
+                      text: 'Sucessfully added ' + this.newLearner?.firstName,
+                      timer: 1800, 
+                      timerProgressBar: true,
+                      showConfirmButton: false,
+                    });
         const learnerId = created.learnerId!;
         if (goToFile) {
-          this.router.navigate(['learners', learnerId, 'file', 'add']);
+          this.router.navigate(['/admin/learners', learnerId, 'file', 'add']);
         } else {
-          this.router.navigate(['learners']);
+          this.router.navigate(['/admin/learners']);
         }
       },
       error: err => {

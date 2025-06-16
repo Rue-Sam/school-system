@@ -9,8 +9,8 @@ import { LessonPlanDto, CreateLessonPlanDto, UpdateLessonPlanDto, Grade, Subject
 })
 
 export class AcademicService {
-  private api = 'http://10.211.55.4:5000/api/Academic';
-  private apiUrl = 'http://10.211.55.4:5000/api/Teacher';
+  private api = 'https://localhost:7053/api/Academic';
+  private apiUrl = 'https://localhost:7053/api/Teacher';
 
   constructor(private http: HttpClient) { }
   private jsonHeaders() {

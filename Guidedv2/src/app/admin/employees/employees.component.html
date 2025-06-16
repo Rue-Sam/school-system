@@ -1,1 +1,127 @@
-<p>employees works!</p>
+<div class="container-fluid py-3">
+  <!-- Filter Row -->
+  <div class="row align-items-center mb-3">
+    <div class="col-sm-5 mb-2 mb-md-0">
+      <div class="input-group search-pill">
+        <input [(ngModel)]="searchTerm" type="text" class="form-control rounded-pill ps-4"
+          placeholder="Search by Employee name, surname, email, etc.." (keyup.enter)="applyFilter()">
+        <button class="btn btn-search rounded-circle ms-n5" type="button" (click)="applyFilter()">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col-md-3"></div>
+    <div title="Click a button to perform an employee action" class="col-md-3 d-flex flex-column align-items-center action-btns-section">
+      <div class="w-100 text-center mb-1">
+        <h5 class="fw-semibold">Employee Actions</h5>
+      </div>
+      <div class="d-flex justify-content-center gap-4 action-btns w-100">
+        <button title="Add Employee" routerLink="addemployee"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-plus fa-2x mb-1"></i>
+          <span>Add</span>
+        </button>
+        <button title="Update Employee" (click)="onPreviewUpdate(selectedEmployee)" [disabled]="!selectedEmployee"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-pen fa-2x mb-1"></i>
+          <span>Update</span>
+        </button>
+        <button title="Deactivate Employee" (click)="onDeactivate(selectedEmployee)" [disabled]="!selectedEmployee"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-slash fa-2x mb-1"></i>
+          <span>Deactivate</span>
+        </button>
+        <button title="Delete Employee" (click)="onDelete(selectedEmployee)" [disabled]="!selectedEmployee"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-xmark fa-2x mb-1"></i>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dropdowns -->
+  <div class="row g-2 mb-3">
+    <div class="col-auto">
+      <select [(ngModel)]="selectedStatus" class="form-select">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+        <option value="Suspended">Suspended</option>
+        <option value="Deleted">Deleted</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <select [(ngModel)]="selectedRole" class="form-select">
+        <option value="">All Roles</option>
+        <option value="Admin">Admin</option>
+        <option value="Therapist">Therapist</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Nurse">Nurse</option>
+        <option value="Caregiver">Caregiver</option>
+        <option value="Maintenance Personnel">Maintenance Personnel</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button (click)="applyFilter()" class="btn btn-primary">Apply</button>
+    </div>
+    <div class="col-auto">
+      <button (click)="resetFilters()" class="btn btn-primary">Reset</button>
+    </div>
+  </div>
+
+  <!-- Selected Employee Info -->
+  <div *ngIf="selectedEmployee" class="mb-2">
+    <strong>Selected Employee:</strong> {{ selectedEmployee.firstName }} {{ selectedEmployee.lastName }}
+  </div>
+
+  <!-- Employee Table -->
+  <div class="d-flex">
+    <table class="table table-hover table-striped align-middle">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Roles</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of pagedEmployees" (click)="toggleEmployeeSelection(employee)"
+          [class.table-active]="employee === selectedEmployee">
+          <td>{{ employee.firstName }}</td>
+          <td>{{ employee.lastName }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.roles?.join(', ') }}</td>
+          <td>
+            <span [ngClass]="{
+              'text-success': employee.statusName === 'Active',
+              'text-danger': employee.statusName !== 'Active'
+            }">●</span>
+            {{ employee.statusName }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex align-items-center gap-2 mt-3">
+    <label for="pageSize" class="mb-0">Show</label>
+    <select [(ngModel)]="pageSize" (change)="updatePagedEmployees()" id="pageSize" class="form-select w-auto">
+      <option *ngFor="let size of [10, 15, 20]" [value]="size">{{ size }}</option>
+    </select>
+  </div>
+
+  <div class="mt-2 d-flex">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1" class="btn btn-light">&lsaquo;</button>
+    <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
+      <button (click)="goToPage(i + 1)" [class.active]="currentPage === i + 1" class="btn btn-light">
+        {{ i + 1 }}
+      </button>
+    </ng-container>
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages"
+      class="btn btn-light">&rsaquo;</button>
+  </div>
+</div>
