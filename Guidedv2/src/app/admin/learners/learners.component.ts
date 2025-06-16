@@ -50,6 +50,7 @@ export class LearnersComponent {
     if (cid) {
       this.assignMode = true;
       this.classIdToAssign = +cid;
+      console.log('Assign Mode:', this.assignMode, 'Class ID:', this.classIdToAssign);
     }
     this.fetchLearners();
 
@@ -161,7 +162,7 @@ export class LearnersComponent {
     this.learnerService.getMedicalFile(id).subscribe({
       next: () => {
         // file exists → go to view page
-        this.router.navigate(['learners', id, 'file']);
+        this.router.navigate(['/admin/learners', id, 'file']);
       },
       error: err => {
         if (err.status === 404) {
@@ -170,7 +171,7 @@ export class LearnersComponent {
             'This learner has no medical file. Would you like to add one?'
           );
           if (add) {
-            this.router.navigate(['learners', id, 'file', 'add']);
+            this.router.navigate(['/admin/learners', id, 'file', 'add']);
           }
         } else {
           alert('Error checking medical file. Please try again.');

@@ -1,33 +1,41 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { LayoutComponent as AdminLayoutComponent } from './admin/layout/layout.component';
-import { LayoutComponent as TeacherLayoutComponent } from './teacher/layout/layout.component';
-import { LayoutComponent as TherapistLayoutComponent } from './therapist/layout/layout.component';
-import { LayoutComponent as NurseLayoutComponent } from './nurse/layout/layout.component';
-import { LayoutComponent as GuardianLayoutComponent } from './guardian/layout/layout.component';
-import { LayoutComponent as MaintenanceLayoutComponent } from './maintenance/layout/layout.component';
+//Home and landing page components
 import { LayoutComponent as HomeLayoutComponent } from './home/layout/layout.component';
-import { DashboardComponent as AdminDashboardComponent } from './admin/dashboard/dashboard.component';
-import { DashboardComponent as TeacherDashboardComponent } from './teacher/dashboard/dashboard.component';
-import { DashboardComponent as TherapistDashboardComponent } from './therapist/dashboard/dashboard.component';
-import { DashboardComponent as NurseDashboardComponent } from './nurse/dashboard/dashboard.component';
-import { DashboardComponent as GuardianDashboardComponent } from './guardian/dashboard/dashboard.component';
-import { DashboardComponent as MaintenanceDashboardComponent } from './maintenance/dashboard/dashboard.component';
 import { HomeComponent } from './home/home/home.component';
 import { LoginComponent } from './home/login/login.component';
 import { AboutComponent } from './home/about/about.component';  
 import { ContactComponent } from './home/contact/contact.component';
-import { LearnersComponent as AdminLearnerComponent } from './admin/learners/learners.component';
+
+//admin components
+import { LayoutComponent as AdminLayoutComponent } from './admin/layout/layout.component';
+//admin employee component section 
 import { EmployeesComponent as AdminEmployeeComponent } from './admin/employees/employees.component';
-import { MedicationComponent as AdminMedicationComponent } from './admin/medication/medication.component';
-import { TherapyComponent as AdminTherapyComponent } from './admin/therapy/therapy.component';
-import { AcademicComponent as AdminAcademicComponent } from './admin/academic/academic.component';
+import { AddemployeeComponent as AdminAddEmployee } from './admin/employees/addemployee/addemployee.component'; 
+import { EditemployeeComponent as AdminEditEmployee } from './admin/employees/editemployee/editemployee.component';
+//admin learner component section
+import { LearnersComponent as AdminLearnerComponent } from './admin/learners/learners.component';
 import { AddlearnerComponent as AdminAddLearner }  from './admin/learners/addlearner/addlearner.component';
 import { EditlearnerComponent as AdminEditLearner } from './admin/learners/editlearner/editlearner.component';
 import { EditfileComponent as AdminEditMedicalFile } from './admin/learners/editfile/editfile.component';
 import { AddfileComponent as AdminAddMedicalFile } from './admin/learners/addfile/addfile.component';
 import { FileComponent as AdminViewMedicalFile  } from './admin/learners/file/file.component';
 
+import { MedicationComponent as AdminMedicationComponent } from './admin/medication/medication.component';
+import { TherapyComponent as AdminTherapyComponent } from './admin/therapy/therapy.component';
+import { AcademicComponent as AdminAcademicComponent } from './admin/academic/academic.component';
+
+import { LayoutComponent as TeacherLayoutComponent } from './teacher/layout/layout.component';
+import { LayoutComponent as TherapistLayoutComponent } from './therapist/layout/layout.component';
+import { LayoutComponent as NurseLayoutComponent } from './nurse/layout/layout.component';
+import { LayoutComponent as GuardianLayoutComponent } from './guardian/layout/layout.component';
+import { LayoutComponent as MaintenanceLayoutComponent } from './maintenance/layout/layout.component';
+import { DashboardComponent as AdminDashboardComponent } from './admin/dashboard/dashboard.component';
+import { DashboardComponent as TeacherDashboardComponent } from './teacher/dashboard/dashboard.component';
+import { DashboardComponent as TherapistDashboardComponent } from './therapist/dashboard/dashboard.component';
+import { DashboardComponent as NurseDashboardComponent } from './nurse/dashboard/dashboard.component';
+import { DashboardComponent as GuardianDashboardComponent } from './guardian/dashboard/dashboard.component';
+import { DashboardComponent as MaintenanceDashboardComponent } from './maintenance/dashboard/dashboard.component';
 
 const routes: Routes = [
   //landing page
@@ -46,6 +54,8 @@ const routes: Routes = [
         {path: 'learners/:id/file/edit', component: AdminEditMedicalFile }, // Edit medical file component in admin
         {path: 'learners/:id/file', component: AdminViewMedicalFile }, // View medical file component in admin
       { path: 'employees', component: AdminEmployeeComponent }, // Employees component in admin
+        {path: 'employees/addemployee', component: AdminAddEmployee }, // Add employee component in admin
+        {path: 'editemployee/:id', component: AdminEditEmployee }, // Edit employee component in admin
       { path: 'medication', component: AdminMedicationComponent }, // Medication component in admin
       { path: 'therapy', component: AdminTherapyComponent }, // Therapy component in admin
       {path: 'academic', component: AdminAcademicComponent }, // Academic component in admin

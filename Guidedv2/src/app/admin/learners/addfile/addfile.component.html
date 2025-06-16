@@ -1,1 +1,176 @@
-<p>addfile works!</p>
+<div class="container py-4">
+
+
+  <h2>Add Medical File for Learner: {{ learnerId }}</h2>
+  <form (ngSubmit)="submit()" #f="ngForm">
+  <div class="card shadow">
+      <div class="card-header bg-primary text-white rounded-top custom-card-header">
+          <h4 class="mb-0 text-white">File Information</h4>
+      </div>
+      <div class="card-body p-4">
+          <div class="row d-flex align-items-center">
+              <div class="card-body d-flex flex-wrap">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label class="form-label text-muted">Medical Aid Scheme:</label>
+                  <input
+                    type="text"
+                    class="form-control-underline"
+                    [(ngModel)]="medicalAidScheme"
+                    name="medicalAidScheme"
+                    placeholder="Enter Medical Aid Scheme"
+                    required
+                  />
+                </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <br>
+
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white rounded-top custom-card-header">
+        <h4 class="mb-0 text-white">Medical History</h4>
+    </div>
+    <div class="card-body p-2">
+        <div class="row d-flex align-items-center">
+            <div class="card-body d-flex flex-wrap">
+              <div class="card-body p-4">
+                <div class="row mb-3">
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="form-label text-muted">Place of Birth:</label>
+                    <input
+                      type="text"
+                      class="form-control-underline"
+                      [(ngModel)]="history.placeOfBirth"
+                      name="placeOfBirth"
+                      placeholder="Enter Place of Birth"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="form-label text-muted">Birth History:</label>
+                    <input
+                    type="text"
+                      class="form-control-underline"
+                      [(ngModel)]="history.birthHistory"
+                      name="birthHistory"
+                      placeholder="Enter Birth History"
+                    />
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="form-label text-muted">Allergy:</label>
+                    <input
+                      type="text"
+                      class="form-control-underline"
+                      [(ngModel)]="history.allergy"
+                      name="allergy"
+                      placeholder="Enter Allergy"
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3 mb-md-0">
+                    <label class="form-label text-muted">Specialist Seen:</label>
+                    <input
+                      type="text"
+                      class="form-control-underline"
+                      [(ngModel)]="history.specialistSeen"
+                      name="specialistSeen"
+                      placeholder="Enter Specialist Seen"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+ <!-- Hospitalisation History -->
+ <div class="card shadow mt-4">
+  <div class="card-header bg-primary text-white rounded-top custom-card-header">
+    <h4 class="mb-0 text-white">Hospitalisation History</h4>
+  </div>
+  <div class="card-body p-4">
+    <div
+      *ngFor="let h of hospitalisations; let i = index"
+      class="border p-3 mb-3"
+    >
+      <h5>Entry {{ i + 1 }}</h5>
+      <div class="row mb-3">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <div class="input-group date-pill">
+          <label class="form-label text-muted">Date:</label>
+          <input type="date" class="form-control rounded-pill ps-4"
+                        [(ngModel)]="h.date" name="date{{i}}" [max]="today" />
+                    <span
+                        class="btn btn-search rounded-circle ms-n5 d-flex align-items-center justify-content-center"
+                        style="pointer-events: none;">
+                        <i class="fa fa-calendar"></i>
+                    </span>
+                    </div>
+        </div>
+        <div class="col-md-6 mb-3 mb-md-0 d-flex align-items-center">
+          <label class="form-label text-muted">Diagnosis:</label>
+          <select
+          class="form-select"
+          [(ngModel)]="h.hospitalDiagnosis"
+          name="hospitalDiagnosis{{i}}"
+          required
+        >
+        <option value="" disabled>Select Diagnosis</option>
+          <option *ngFor="let option of diagnosisOptions" [value]="option">
+            {{ option }}
+          </option>
+        </select>
+        </div>
+        
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-muted">Description:</label>
+        <textarea
+          class="form-control-underline"
+          [(ngModel)]="h.description"
+          name="description{{i}}"
+          placeholder="Enter Description"
+        ></textarea>
+      </div>
+      <button
+        type="button"
+        class="btn btn-danger btn-sm"
+        (click)="removeHospitalisation(i)"
+      >
+        Remove
+      </button>
+    </div>
+    <button
+      type="button"
+      class="btn btn-secondary btn-sm"
+      (click)="addHospitalisation()"
+    >
+      + Add Another
+    </button>
+  </div>
+</div>
+<br>
+<div class="d-flex justify-content-end p-5">
+  <button
+    type="submit"
+    class="btn btn-primary px-4"
+    [disabled]="f.invalid"
+  >
+    Create Medical File
+  </button>
+  <button
+    type="button"
+    class="btn btn-secondary px-4"
+    (click)="cancel()"
+  >
+    Cancel
+  </button>
+</div>
+<div *ngIf="error" class="alert alert-danger mt-3">
+  {{ error }}
+</div>
+</form>
+

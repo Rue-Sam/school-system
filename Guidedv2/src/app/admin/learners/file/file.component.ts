@@ -69,17 +69,17 @@ constructor(
   }
 
   goToAdd() {
-    this.router.navigate(['learners', this.learnerId, 'file', 'add']);
+    this.router.navigate(['/admin/learners', this.learnerId, 'file', 'add']);
   }
 
   goBack() {
-    this.router.navigate(['learners']);
+    this.router.navigate(['/admin/learners']);
   }
 
   goToEdit() {
   
     this.router.navigate([
-      '/a-learner',
+      '/admin/learners',
       this.learnerId,
       'file',
       'edit'
