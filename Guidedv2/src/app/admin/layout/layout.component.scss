@@ -54,7 +54,7 @@ router-outlet {
 .nav-item.active .nav-link {
   background-color: #ECEEF0;
   color: #003C5C !important;
-  border-radius: 25px 0 0 25px;
+  border-radius: 50px 0 0 50px;
   margin-right: 0;
   position: relative;
   z-index: 3;
@@ -253,7 +253,7 @@ router-outlet {
   padding-bottom: 0 !important;
 }
 
-// Hamburger toggle (reference home layout)
+// Hamburger toggle 
 .admin-sidebar-toggler {
   position: fixed;
   top: 5px;
@@ -287,9 +287,7 @@ router-outlet {
 // Move toggle button with sidebar when open
 @media (max-width: 991.98px) {
   .admin-sidebar-toggler[aria-expanded="true"] {
-    left: 75vw; // Match sidebar width
-    /* If you use a different sidebar width, adjust this value */
-    /* Optionally, add a higher z-index if needed */
+    left: 75vw; 
   }
 }
 

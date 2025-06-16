@@ -1,7 +1,7 @@
 //DIAGNOSIS INTERFACES
 export interface Diagnosis {
   id?: number;
-    name: string;
+  name: string;
   mobility: string;
   onSet: string;
   communicationType: string;
@@ -32,27 +32,27 @@ export interface MedicalFile {
   // (you can add attachments here if you like)
 }
 export interface MedicalHistory {
-  medicalHistoryId:   number;
-  placeOfBirth:       string;
-  birthHistory:       string;
-  allergy:            string;
-  specialistSeen:     string;
-  physicalDevelopment:string;
+  medicalHistoryId: number;
+  placeOfBirth: string;
+  birthHistory: string;
+  allergy: string;
+  specialistSeen: string;
+  physicalDevelopment: string;
 }
 
 export interface HospitalisationHistory {
-  id:                number;
-  date:              string; // ISO
+  id: number;
+  date: string; // ISO
   hospitalDiagnosis: string;
-  description:       string;
-  medicalHistoryId:  number;
+  description: string;
+  medicalHistoryId: number;
 }
 
 export interface MedicalFileAttachment {
   medicalFileAttachmentId: number;
-  filepath:                string;
-  description?:            string;
-  uploadedDate:            string; // ISO
+  filepath: string;
+  description?: string;
+  uploadedDate: string; // ISO
 }
 
 //THERAPY INTERFACES
@@ -118,15 +118,21 @@ export enum TherapyMobility {
   type11 = 'Paralysis: Complete or partial (e.g., hemiplegia, paraplegia)',
   type12 = 'Involuntary movements: Athetoid interference with gait',
 }
-
-export enum TherapyCommunication{
+export enum TherapyOnSet {
+  type1 = 'Congenital',             // Present at birth
+  type2 = 'Early Childhood',         // Diagnosed typically within the first 2–5 years
+  type3 = 'Late Childhood',          // Typically manifests between 6–12 years
+  type4 = 'Adolescence',            // Emerges between ages 13–18
+  type5 = 'Acquired PostInjury'     // Due to injury, trauma, or medical event (e.g., stroke)
+}
+export enum TherapyCommunication {
   type1 = 'No impairment',
   type2 = 'Cognitive Delays',
   type3 = 'Speech/Language Disorders',
   type4 = 'Speech Delays',
   type5 = 'Severe impairment: Non-verbal',
   type6 = 'Severe impairment: AAC-dependent',
-  type7 = 'Dysarthria: difficulty using speech muscles', 
+  type7 = 'Dysarthria: difficulty using speech muscles',
   type8 = 'Speech Slurred',
   type9 = 'Aphasia: difficulty with speech/language',
 }
@@ -144,7 +150,7 @@ export interface TherapyPlan {
   therapistId: string;
   diagnosisId: number;
   milestones: Milestone[];
-  diagnosis: DiagnosisDto[]; 
+  diagnosis: DiagnosisDto[];
 }
 
 export interface Milestone {

@@ -23,6 +23,10 @@ import { MedicationComponent as AdminMedicationComponent } from './admin/medicat
 import { TherapyComponent as AdminTherapyComponent } from './admin/therapy/therapy.component';
 import { AcademicComponent as AdminAcademicComponent } from './admin/academic/academic.component';
 import { AddlearnerComponent as AdminAddLearner }  from './admin/learners/addlearner/addlearner.component';
+import { EditlearnerComponent as AdminEditLearner } from './admin/learners/editlearner/editlearner.component';
+import { EditfileComponent as AdminEditMedicalFile } from './admin/learners/editfile/editfile.component';
+import { AddfileComponent as AdminAddMedicalFile } from './admin/learners/addfile/addfile.component';
+import { FileComponent as AdminViewMedicalFile  } from './admin/learners/file/file.component';
 
 
 const routes: Routes = [
@@ -37,6 +41,10 @@ const routes: Routes = [
       { path: 'dashboard', component: AdminDashboardComponent }, // Dashboard component in admin
       { path: 'learners', component: AdminLearnerComponent }, // Learners component in admin
         {path: 'learners/addlearner', component: AdminAddLearner }, // Add learner component in admin
+        {path: 'learners/editlearner/:id', component: AdminEditLearner }, // Edit learner component in admin
+        {path: 'learners/:id/file/add', component: AdminAddMedicalFile }, // Add medical file component in admin
+        {path: 'learners/:id/file/edit', component: AdminEditMedicalFile }, // Edit medical file component in admin
+        {path: 'learners/:id/file', component: AdminViewMedicalFile }, // View medical file component in admin
       { path: 'employees', component: AdminEmployeeComponent }, // Employees component in admin
       { path: 'medication', component: AdminMedicationComponent }, // Medication component in admin
       { path: 'therapy', component: AdminTherapyComponent }, // Therapy component in admin

@@ -31,6 +31,9 @@ import { AcademicComponent } from './admin/academic/academic.component';
 import { HttpClient } from '@angular/common/http';
 import { AddlearnerComponent } from './admin/learners/addlearner/addlearner.component';
 import { EditlearnerComponent } from './admin/learners/editlearner/editlearner.component';
+import { AddfileComponent } from './admin/learners/addfile/addfile.component';
+import { EditfileComponent } from './admin/learners/editfile/editfile.component';
+import { FileComponent } from './admin/learners/file/file.component';
 
 @NgModule({
   declarations: [
@@ -58,7 +61,10 @@ import { EditlearnerComponent } from './admin/learners/editlearner/editlearner.c
     TherapyComponent,
     AcademicComponent,
     AddlearnerComponent,
-    EditlearnerComponent
+    EditlearnerComponent,
+    AddfileComponent,
+    EditfileComponent,
+    FileComponent
   ],
   imports: [
     BrowserModule,

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 
 interface NavItem {
   route: string;
@@ -15,10 +15,10 @@ interface NavItem {
 })
 
 
-export class LayoutComponent {
-  activeRoute: string = 'dashboard'; // Set the default active route
-  userRole: string = 'Administrator';
-  userName: string = 'Mr NB Mpanza';
+export class LayoutComponent implements OnInit {
+  activeRoute: string; // Set the default active route
+  userRole: string = 'role';
+  userName: string = 'Username';
   sidebarOpen = false;
 
   navItems: NavItem[] = [
@@ -33,32 +33,46 @@ export class LayoutComponent {
     //{ route: 'reports', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
   ];
 
- notificationCount = 2;
-notifications = [
-  {
-    date: 'March 12, 2025',
-    text: 'A new monthly report is ready to download!'
-  },
-  {
-    date: 'June 2, 2025',
-    text: 'New maintanence request!'
-  }
-];
+  notificationCount = 2;
+  notifications = [
+    {
+      date: 'March 12, 2025',
+      text: 'A new monthly report is ready to download!'
+    },
+    {
+      date: 'June 2, 2025',
+      text: 'New maintanence request!'
+    }
+  ];
 
   constructor(
-    private router: Router
-  ) { }
+    private router: Router,
+    private route: ActivatedRoute // Inject ActivatedRoute
+  ) {
+    const url = this.router.url.replace('/admin/', '').split('/')[0];
+    const found = this.navItems.find(item => url.startsWith(item.route));
+    this.activeRoute = found ? found.route : 'dashboard';
+  }
 
   ngOnInit() {
-    // Set activeRoute based on current URL
-    const url = this.router.url.replace('/admin/', '');
-    const found = this.navItems.find(item => url.startsWith(item.route));
-    if (found) this.activeRoute = found.route;
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        const url = this.router.url.replace('/admin/', '').split('/')[0];
+        const found = this.navItems.find(item => url.startsWith(item.route));
+        if (found) this.activeRoute = found.route;
+      }
+      const userString = localStorage.getItem('loggedemployee');
+      if (userString) {
+        const user: any = JSON.parse(userString);
+        this.userName = user.firstName;
+        this.userRole = user.userRoles?.[0]?.role?.roleName || '';
+      }
+    });
   }
 
   navigateTo(route: string) {
     this.activeRoute = route;
-    this.router.navigate([`/admin/${route}`]);
+    this.router.navigate([route], { relativeTo: this.route });
   }
 
   // For curved highlight
@@ -79,6 +93,10 @@ notifications = [
   }
 
   logout(): void {
-    this.router.navigate(['/home/home']);
+  localStorage.removeItem('loggedemployee');
+  localStorage.removeItem('jwt');
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+    this.router.navigate(['home']);
   }
 }

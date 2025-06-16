@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UserService } from '../../services/user.service';
 import { LearnerService } from '../../services/learner.service';
 import { Learner } from '../../models/user';
+import Swal from 'sweetalert2';
 
 
 @Component({
@@ -160,7 +161,7 @@ export class LearnersComponent {
     this.learnerService.getMedicalFile(id).subscribe({
       next: () => {
         // file exists → go to view page
-        this.router.navigate(['/a-learner', id, 'file']);
+        this.router.navigate(['learners', id, 'file']);
       },
       error: err => {
         if (err.status === 404) {
@@ -169,7 +170,7 @@ export class LearnersComponent {
             'This learner has no medical file. Would you like to add one?'
           );
           if (add) {
-            this.router.navigate(['/a-learner', id, 'file', 'add']);
+            this.router.navigate(['learners', id, 'file', 'add']);
           }
         } else {
           alert('Error checking medical file. Please try again.');
@@ -186,7 +187,7 @@ export class LearnersComponent {
 
   onPreviewUpdate(learner: any) {
     if (learner && learner.learnerId) {
-      this.router.navigate(['/a-learneredit', learner.learnerId]);
+       this.router.navigate(['editlearner', learner.learnerId], { relativeTo: this.route });
     } else {
       alert("Please select a learner with a valid ID.");
     }

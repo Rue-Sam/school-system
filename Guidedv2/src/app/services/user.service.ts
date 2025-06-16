@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
-import { LoginDto, StoredUser, LoginResponse } from '../models/user';
+import { LoginDto, StoredUser, LoginResponse, CreateEmployeeDto, Learner } from '../models/user';
 import { catchError, map } from 'rxjs/operators';
 import { tap } from 'rxjs/operators';
 import { Route } from '@angular/router';
+import { EmployeeService } from './employee.service';
 
 
 
@@ -34,6 +35,7 @@ export class UserService {
     const user = localStorage.getItem('user');
     return user ? JSON.parse(user) : null;
   }
+  
   saveToken(token: string) {
     localStorage.setItem('token', token);
   }

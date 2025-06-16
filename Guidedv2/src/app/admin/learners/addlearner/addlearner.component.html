@@ -69,18 +69,18 @@
                         <select type="text" class="form-control form-select" [(ngModel)]="newLearner.curriculum"
                             name="curriculum" required>
                             <option value="" disabled selected required>Select Curriculum</option>
-                            <option value="Male">CAPS</option>
-                            <option value="Female">dCAPS</option>
+                            <option value="CAPS">CAPS</option>
+                            <option value="dCAPS">dCAPS</option>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Class:</label>
                         <select type="text" class="form-control form-select" [(ngModel)]="newLearner.classId"
                             name="classId" required>
-                            <option [ngValue]="null" disabled>Select Class</option>
+                            <option [ngValue]="0" disabled selected required>Select Class</option>
                             <option [ngValue]="1">1</option>
                             <option [ngValue]="2">2</option>
-                            <option [ngValue]="3">3</option>
+                            <option [ngValue]="3">3</option>>
                         </select>
                     </div>
                 </div>
@@ -109,12 +109,12 @@
                         <label class="form-label text-muted">Status:</label>
                         <select type="text" class="form-control form-select" [(ngModel)]="newLearner.statusId"
                             name="statusId" required>
-                            <option [ngValue]="null" disabled selected required>Select Gender</option>
+                            <option [ngValue]="0" disabled selected required>Select Status</option>
                             <option [ngValue]="1">Active</option>
                             <option [ngValue]="2">Deactivated</option>
                         </select>
                     </div>
-                    
+
                 </div>
             </form>
         </div>
@@ -129,47 +129,36 @@
                 <div class="row mb-3">
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Name:</label>
-                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.name"
+                        <select class="form-control form-select" [(ngModel)]="newLearner.diagnosis.name"
                             name="diagnosisName" required>
-                            <option value="" disabled selected required>Select Gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
+                            <option value="" disabled>Select Diagnosis</option>
+                            <option *ngFor="let d of diagnosisOptions" [value]="d">{{ d }}</option>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Mobility:</label>
-                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.mobility"
+                        <select class="form-control form-select" [(ngModel)]="newLearner.diagnosis.mobility"
                             name="diagnosisMobility" required>
-                            <option value="" disabled>Select Home Language</option>
-                            <option value="isiXhosa">isiXhosa</option>
-                            <option value="isiZulu">isiZulu</option>
-                            <option value="Ndebele">Ndebele</option>
-                            <option value="Sesotho">Sesotho</option>
-                            <option value="Setswana">Setswana</option>
-                            <option value="Xitsonga">Xitsonga</option>
-                            <option value="Tshivenda">Tshivenda</option>
-                            <option value="English">English</option>
-
+                            <option value="" disabled>Select Mobility</option>
+                            <option *ngFor="let m of mobilityOptions" [value]="m">{{ m }}</option>
                         </select>
                     </div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Onset:</label>
-                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.onSet"
+                        <select class="form-control form-select" [(ngModel)]="newLearner.diagnosis.onSet"
                             name="diagnosisOnset" required>
-                            <option value="" disabled selected required>Select Curriculum</option>
-                            <option value="Male">CAPS</option>
-                            <option value="Female">dCAPS</option>
+                            <option value="" disabled>Select Diagnosis OnSet</option>
+                            <option *ngFor="let o of onSetOptions" [value]="o">{{ o }}</option>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Communication Type:</label>
-                        <select type="text" class="form-control form-select" [(ngModel)]="newLearner.diagnosis.communicationType"
-                            name="diagnosisCommunication" required>
-                            <option value="" disabled selected required>Select Gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
+                        <select class="form-control form-select"
+                            [(ngModel)]="newLearner.diagnosis.communicationType" name="diagnosisCommunication" required>
+                            <option value="" disabled selected required>Select Communication Type</option>
+                            <option *ngFor="let c of communicationOptions" [value]="c">{{ c }}</option>
                         </select>
                     </div>
                 </div>
@@ -198,31 +187,41 @@
                 <div class="row mb-3">
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Physical Address:</label>
-                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.guardian.physicalAddress"
-                            placeholder="123 Main St, Apt 4B" name="guardianPhysical" required>
+                        <input type="text" class="form-control-underline"
+                            [(ngModel)]="newLearner.guardian.physicalAddress" placeholder="123 Main St, Apt 4B"
+                            name="guardianPhysical" required>
                     </div>
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Postal Address:</label>
-                        <input type="text" class="form-control-underline" [(ngModel)]="newLearner.guardian.postalAddress"
-                            placeholder="P.O. Box 1234, City, 0000" name="guardianPostal" required>
+                        <input type="text" class="form-control-underline"
+                            [(ngModel)]="newLearner.guardian.postalAddress" placeholder="P.O. Box 1234, City, 0000"
+                            name="guardianPostal" required>
                     </div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Cell Number:</label>
-                        <input type="tel" class="form-control-underline" [(ngModel)]="newLearner.guardian.cellPhoneNumber"
-                            placeholder="08123456789" name="guardianCell" required>
+                        <input type="tel" class="form-control-underline"
+                            [(ngModel)]="newLearner.guardian.cellPhoneNumber" placeholder="08123456789"
+                            name="guardianCell" required>
                     </div>
                     <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label text-muted">Work Phone:</label>
-                        <input type="tel" class="form-control-underline" [(ngModel)]="newLearner.guardian.workPhoneNumber"
-                            placeholder="03123456789" name="guardianWork" required>
+                        <input type="tel" class="form-control-underline"
+                            [(ngModel)]="newLearner.guardian.workPhoneNumber" placeholder="03123456789"
+                            name="guardianWork" required>
                     </div>
                 </div>
             </form>
         </div>
     </div>
     <div class="d-flex justify-content-end p-5">
-        <button type="submit" class="btn btn-primary px-4">Update Profile</button>
+        <form (ngSubmit)="submit()" #f="ngForm">
+
+            <button type="submit" [disabled]="f.invalid" class="btn m-2 btn-primary px-4">Add Learner Profile</button>
+            <button type="button" class="btn btn-secondary m-2 px-4" [disabled]="f.invalid" (click)="submit(true)">Add
+                Medical File</button>
+            <button type="button" (click)="cancel()" class="btn m-2 btn-danger px-4">Cancel</button>
+        </form>
     </div>
 </div>
