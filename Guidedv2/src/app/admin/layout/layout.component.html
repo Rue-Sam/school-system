@@ -7,7 +7,7 @@
 
             </a>
         </div>
-        <ul class="nav nav-pills flex-column mb-auto nav-menu">
+        <ul class="nav nav-pills pt-5 flex-column mb-auto nav-menu">
             <li *ngFor="let item of navItems" class="nav-item" [class.active]="activeRoute === item.route"
                 [class.above-active]="isAboveActive(item.route)" [class.below-active]="isBelowActive(item.route)">
                 <a (click)="navigateTo(item.route)" class="nav-link gap-2 align-items-center text-white">
