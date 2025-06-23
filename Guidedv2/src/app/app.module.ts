@@ -34,7 +34,7 @@ import { EditlearnerComponent } from './admin/learners/editlearner/editlearner.c
 import { AddfileComponent } from './admin/learners/addfile/addfile.component';
 import { EditfileComponent } from './admin/learners/editfile/editfile.component';
 import { FileComponent } from './admin/learners/file/file.component';
-import { EditemployeeComponent } from './admin/employees/editemployee/editemployee.component';
+import { EditemployeeComponent} from './admin/employees/editemployee/editemployee.component';
 import { AddemployeeComponent } from './admin/employees/addemployee/addemployee.component';
 
 @NgModule({
