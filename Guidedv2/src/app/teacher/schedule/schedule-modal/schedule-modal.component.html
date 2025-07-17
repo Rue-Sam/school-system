@@ -1,0 +1,60 @@
+<div class="modal-header">
+  <h5 class="modal-title">{{ mode === 'add' ? 'Create Assessment Schedule' : 'Update Assessment Schedule' }}</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+</div>
+
+<div class="modal-body">
+  <form (ngSubmit)="save()">
+    <div class="mb-3">
+      <label class="form-label">Assessment Name</label>
+      <input type="text" class="form-control" [(ngModel)]="form.assessmentName" name="name" required />
+    </div>
+
+    <div class="mb-3">
+  <label for="assessmentType" class="form-label">Assessment Type</label>
+  <select
+    id="assessmentType"
+    name="assessmentType"
+    class="form-select mb-2"
+    [(ngModel)]="form.assessmentType">
+    <option value="">-- Select Type --</option>
+    <option *ngFor="let type of assessmentTypeOptions" [value]="type">{{ type }}</option>
+    <option value="__custom__">Other...</option>
+  </select>
+
+  <input
+    *ngIf="form.assessmentType === '__custom__'"
+    type="text"
+    class="form-control mt-2"
+    placeholder="Enter custom type"
+    [(ngModel)]="customAssessmentType"
+    (ngModelChange)="handleCustomAssessmentTypeChange($event)" />
+</div>
+
+    <div class="mb-3">
+      <label class="form-label">Achievable Mark</label>
+      <input type="number" class="form-control" [(ngModel)]="form.achievableMark" name="mark" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Assessment Date</label>
+      <input type="date" class="form-control" [(ngModel)]="form.assessmentDate" name="date" required />
+    </div>
+
+   <div class="mb-3">
+  <label class="form-label">Lesson Plan</label>
+  <select class="form-select" [(ngModel)]="form.lessonPlanId" name="lessonPlanId" required>
+    <option value="">-- Select Lesson Plan --</option>
+    <option *ngFor="let lp of lessonPlans" [value]="lp.lessonPlanId">
+      {{ lp.lessonPlanName }}
+    </option>
+  </select>
+</div>
+
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+  <button type="submit" class="btn btn-primary" (click)="save()">
+    {{ mode === 'add' ? 'Create' : 'Update' }}
+  </button>
+</div>

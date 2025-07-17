@@ -24,11 +24,28 @@ import { FileComponent as AdminViewMedicalFile  } from './admin/learners/file/fi
 import { MedicationComponent as AdminMedicationComponent } from './admin/medication/medication.component';
 import { TherapyComponent as AdminTherapyComponent } from './admin/therapy/therapy.component';
 import { AcademicComponent as AdminAcademicComponent } from './admin/academic/academic.component';
+import { EquipmentComponent } from './admin/equipment/equipment.component';
+import { OrderComponent as EquipmentOrderComponent } from './admin/equipment/order/order.component';
 
 import { LayoutComponent as TeacherLayoutComponent } from './teacher/layout/layout.component';
+import { ClassListComponent } from './teacher/class-list/class-list.component';
+import { LessonPlanComponent } from './teacher/lesson-plan/lesson-plan.component';
+import { AddplanComponent } from './teacher/addplan/addplan.component';
+import { EditplanComponent } from './teacher/editplan/editplan.component';
+import { IepComponent } from './teacher/iep/iep.component';
+import { IepaddComponent } from './teacher/iepadd/iepadd.component';
+import { IepeditComponent } from './teacher/iepedit/iepedit.component';
+import { ScheduleComponent } from './teacher/schedule/schedule.component';
+import { ScheduleModalComponent } from './teacher/schedule/schedule-modal/schedule-modal.component';
+import { LessonPlanDetailsComponent } from './teacher/lesson-plan/lesson-plan-details/lesson-plan-details.component';
+
+
 import { LayoutComponent as TherapistLayoutComponent } from './therapist/layout/layout.component';
 import { LayoutComponent as NurseLayoutComponent } from './nurse/layout/layout.component';
 import { LayoutComponent as GuardianLayoutComponent } from './guardian/layout/layout.component';
+import { FeedbackComponent } from './guardian/feedback/feedback.component';
+import { EquipmentissueComponent } from './guardian/equipmentissue/equipmentissue.component';
+
 import { LayoutComponent as MaintenanceLayoutComponent } from './maintenance/layout/layout.component';
 import { DashboardComponent as AdminDashboardComponent } from './admin/dashboard/dashboard.component';
 import { DashboardComponent as TeacherDashboardComponent } from './teacher/dashboard/dashboard.component';
@@ -58,7 +75,10 @@ const routes: Routes = [
         {path: 'editemployee/:id', component: AdminEditEmployee }, // Edit employee component in admin
       { path: 'medication', component: AdminMedicationComponent }, // Medication component in admin
       { path: 'therapy', component: AdminTherapyComponent }, // Therapy component in admin
-      {path: 'academic', component: AdminAcademicComponent }, // Academic component in admin
+      { path: 'academic', component: AdminAcademicComponent }, // Academic component in admin
+      { path: 'equipment', component: EquipmentComponent }, // Equipment component in admin
+      { path: 'equipment/order', component: EquipmentOrderComponent }, // Order equipment component in admin
+      
 
     ]
   },
@@ -69,6 +89,17 @@ const routes: Routes = [
     children: [
       {path: '', component: TeacherDashboardComponent}, // Default route for teacher
       { path: 'dashboard', component: TeacherDashboardComponent },
+      { path: 'class-list', component: ClassListComponent }, // Class list component in teacher
+      { path: 'lesson-plan', component: LessonPlanComponent }, // Lesson plan component in teacher
+      { path: 'lesson-plan/add', component: AddplanComponent }, // Add lesson plan component in teacher
+      { path: 'lesson-plan/edit/:id', component: EditplanComponent }, // Edit lesson plan component in teacher
+      { path: 'IEP', component: IepComponent }, // Individualized Education Plan component in teacher
+      { path: 'IEP/add', component: IepaddComponent }, // Add IEP component in teacher
+      { path: 'IEP/edit/:id', component: IepeditComponent }, // Edit IEP component in teacher
+      { path: 'schedules', component: ScheduleComponent }, // Schedule component in teacher
+      { path: 'schedulemodal', component: ScheduleModalComponent }, // Schedule modal component in teacher
+      { path: 'lesson-plan/details/:id', component: LessonPlanDetailsComponent }, // Lesson plan details component in teacher
+      // Add more teacher routes as needed
     ]
   },
   //Define components from therapist view here
@@ -96,6 +127,8 @@ const routes: Routes = [
     children: [
       {path: '', component: GuardianDashboardComponent}, // Default route for guardian
       { path: 'dashboard', component: GuardianDashboardComponent },
+      { path: 'feedback', component: FeedbackComponent }, // Feedback component in guardian
+      { path: 'equipmentissue', component: EquipmentissueComponent }, // Equipment issue component in guardian
     ]
   },
   //Define components from maintenance personnel view here

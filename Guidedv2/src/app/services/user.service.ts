@@ -39,9 +39,20 @@ export class UserService {
   saveToken(token: string) {
     localStorage.setItem('token', token);
   }
-  getToken(): string | null {
-    return localStorage.getItem('token');
+ // user.service.ts
+getToken(): string | null {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return null;
   }
+  const token = localStorage.getItem('token');
+    // ✅ Make sure token has at least 2 dots (well-formed)
+    if (token && token.split('.').length !== 3) {
+      console.warn('⚠️ Token is malformed. This will cause 401 errors.');
+    }
+    
+  console.log('Retrieved token:', token);
+  return token;
+}
 
   isLoggedIn(): boolean {
     return !!localStorage.getItem('token');

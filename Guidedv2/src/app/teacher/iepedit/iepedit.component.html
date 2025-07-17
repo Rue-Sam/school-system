@@ -1,0 +1,70 @@
+<div class="container py-4">
+  <div class="card p-4 shadow-sm">
+    <h4 class="mb-4">Edit Individualized Education Plan</h4>
+
+    <form (ngSubmit)="onSubmit()" #iepForm="ngForm" novalidate>
+      <div class="row g-3">
+        <!-- IEP Name -->
+        <div class="col-md-6">
+          <label class="form-label">IEP Name</label>
+          <input [(ngModel)]="form.iepName" name="iepName" required class="form-control" />
+        </div>
+
+        <!-- Learner -->
+        <div class="col-md-6">
+          <label class="form-label">Learner</label>
+          <select [(ngModel)]="form.learnerId" name="learnerId" class="form-select" required>
+            <option [value]="''" disabled>-- Select Learner --</option>
+            <option *ngFor="let l of learners" [value]="l.learnerId">
+              {{ l.firstName }} {{ l.lastName }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Lesson Plan -->
+        <div class="col-md-6">
+          <label class="form-label">Linked Lesson Plan</label>
+          <select [(ngModel)]="form.lessonPlanId" name="lessonPlanId" class="form-select" required>
+            <option [value]="''" disabled>-- Select Plan --</option>
+            <option *ngFor="let p of lessonPlans" [value]="p.lessonPlanId">
+              {{ p.objective }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Dates -->
+        <div class="col-md-3">
+          <label class="form-label">Start Date</label>
+          <input [(ngModel)]="form.startDate" name="startDate" type="date" class="form-control" required />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">End Date</label>
+          <input [(ngModel)]="form.endDate" name="endDate" type="date" class="form-control" required />
+        </div>
+
+        <!-- Goals -->
+        <div class="col-md-12">
+          <label class="form-label">Goals</label>
+          <textarea [(ngModel)]="form.goals" name="goals" class="form-control" rows="2" required></textarea>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="col-md-12">
+          <label class="form-label">Progress Tracking</label>
+          <textarea [(ngModel)]="form.progressTracking" name="progressTracking" class="form-control" rows="2"></textarea>
+        </div>
+
+        <!-- Description -->
+        <div class="col-md-12">
+          <label class="form-label">Description</label>
+          <textarea [(ngModel)]="form.description" name="description" class="form-control" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!iepForm.valid">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>

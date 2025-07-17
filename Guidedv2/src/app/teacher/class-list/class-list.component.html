@@ -1,0 +1,32 @@
+<div *ngIf="loading" class="text-center p-3">
+  Loading your classes…
+</div>
+
+<div *ngIf="!loading && errorMsg" class="alert alert-danger">
+  {{ errorMsg }}
+</div>
+
+<div *ngIf="!loading && !errorMsg && classes.length === 0" class="alert alert-info">
+  You aren’t assigned to any class.
+</div>
+
+<table *ngIf="classes.length > 0" class="table table-striped">
+  <thead>
+    <tr>
+      <th>Class</th>
+      <th>Learners</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of classes">
+      <td>{{ c.className }}</td>
+      <td>
+        <ul class="mb-0">
+          <li *ngFor="let l of c.learners">
+            {{ l.firstName }} {{ l.lastName }}
+          </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>

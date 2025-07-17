@@ -1,0 +1,78 @@
+<div class="container-fluid py-3">
+  <!-- Search & Action Bar -->
+  <div class="row align-items-center mb-3">
+    <div class="col-sm-5 mb-2">
+      <div class="input-group search-pill">
+        <input [(ngModel)]="searchTerm" class="form-control rounded-pill ps-4"
+               placeholder="Search by IEP Name or Goals" (keyup.enter)="applyFilter()" />
+        <button class="btn btn-search rounded-circle ms-n5" type="button" (click)="applyFilter()">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col-md-3"></div>
+    <div class="col-md-4 d-flex flex-column align-items-center action-btns-section">
+      <div class="w-100 text-center mb-1">
+        <h5 class="fw-semibold">IEP Actions</h5>
+      </div>
+      <div class="d-flex justify-content-center gap-4 action-btns w-100">
+        <button (click)="goToAddIep()" class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-plus fa-2x mb-1"></i>
+          <span>Create</span>
+        </button>
+
+        <button (click)="onPreviewUpdate(selectedIep)" [disabled]="!selectedIep" class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-pen-to-square fa-2x mb-1"></i>
+          <span>Update</span>
+        </button>
+
+        <button (click)="onDelete(selectedIep)" [disabled]="!selectedIep" class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-trash fa-2x mb-1"></i>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IEP Table -->
+  <table class="table table-hover table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Goals</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Lesson Plan ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let i of pagedIeps"
+          (click)="toggleIepSelection(i)"
+          [class.table-active]="selectedIep === i">
+        <td>{{ i.iepName }}</td>
+        <td>{{ i.goals }}</td>
+        <td>{{ i.startDate | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ i.endDate | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ i.lessonPlanId }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <div class="d-flex align-items-center gap-2 mt-3">
+    <label for="pageSize" class="mb-0">Show</label>
+    <select [(ngModel)]="pageSize" (change)="updatePagedIeps()" id="pageSize" class="form-select w-auto">
+      <option *ngFor="let size of [10, 15, 20]" [value]="size">{{ size }}</option>
+    </select>
+  </div>
+
+  <div class="mt-2">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1" class="btn btn-light">&lsaquo;</button>
+    <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
+      <button (click)="goToPage(i + 1)" [class.active]="currentPage === i + 1" class="btn btn-light">
+        {{ i + 1 }}
+      </button>
+    </ng-container>
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages" class="btn btn-light">&rsaquo;</button>
+  </div>
+</div>

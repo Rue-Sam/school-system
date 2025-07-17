@@ -1,0 +1,124 @@
+<div class="container-fluid py-4">
+  <div class="card p-4 shadow-sm">
+    <h4 class="mb-4">Edit Lesson Plan</h4>
+
+    <form #planForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="row g-3">
+        <!-- Lesson Plan Category -->
+        <div class="col-md-6">
+          <label for="category" class="form-label">Lesson Plan Category</label>
+          <input
+            id="category"
+            name="lessonPlanCategory"
+            class="form-control"
+            [(ngModel)]="form.lessonPlanCategory"
+            required />
+        </div>
+
+        <!-- Subject -->
+        <div class="col-md-6">
+          <label for="subjectId" class="form-label">Subject</label>
+          <select
+            id="subjectId"
+            name="subjectId"
+            class="form-select"
+            [(ngModel)]="form.subjectId"
+            required>
+            <option value="">-- Select Subject --</option>
+            <option *ngFor="let subject of subjects" [value]="subject.id">
+              {{ subject.name }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Objective -->
+        <div class="col-md-12">
+          <label for="objective" class="form-label">Objective</label>
+          <textarea
+            id="objective"
+            name="objective"
+            class="form-control"
+            [(ngModel)]="form.objective"
+            rows="2"
+            required></textarea>
+        </div>
+
+        <!-- Core Concepts -->
+        <div class="col-md-12">
+          <label for="coreConcepts" class="form-label">Core Concepts</label>
+          <textarea
+            id="coreConcepts"
+            name="coreConcepts"
+            class="form-control"
+            [(ngModel)]="form.coreConcepts"
+            rows="2"
+            required></textarea>
+        </div>
+
+        <!-- Plan Status -->
+        <div class="col-md-6">
+          <label for="planStatus" class="form-label">Plan Status</label>
+          <select
+            id="planStatus"
+            name="planStatus"
+            class="form-select"
+            [(ngModel)]="form.planStatus"
+            required>
+            <option value="">-- Select Status --</option>
+            <option value="Active">Active</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <!-- Dates -->
+        <div class="col-md-3">
+          <label for="startDate" class="form-label">Start Date</label>
+          <input
+            id="startDate"
+            name="startDate"
+            type="date"
+            class="form-control"
+            [(ngModel)]="form.startDate"
+            required />
+        </div>
+
+        <div class="col-md-3">
+          <label for="endDate" class="form-label">End Date</label>
+          <input
+            id="endDate"
+            name="endDate"
+            type="date"
+            class="form-control"
+            [(ngModel)]="form.endDate"
+            required />
+        </div>
+
+        <!-- File Display + Upload -->
+        <div class="col-md-12">
+          <label class="form-label">Current File</label>
+          <div *ngIf="form.filepath; else noFile">
+            <p class="text-muted">Existing File: {{ form.filepath }}</p>
+          </div>
+          <ng-template #noFile>
+            <p class="text-muted fst-italic">No file previously uploaded.</p>
+          </ng-template>
+
+          <label for="file" class="form-label mt-2">Upload New File (Optional)</label>
+          <input
+            id="file"
+            name="file"
+            type="file"
+            class="form-control"
+            (change)="onFileSelected($event)" />
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-4 d-flex justify-content-between">
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!planForm.valid">Update</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="modal-header">
+  <h3 class="modal-title">Lesson Plan Details</h3>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+
+<div class="modal-body row">
+  <!-- Left: Lesson Plan Info -->
+  <div class="col-md-6 border-end">
+    <h4 class="fw-bold mb-2">Lesson Plan</h4>
+    <h5 class="fw-bold mb-2">{{ lessonPlan.lessonPlanName }}</h5>
+    <p><strong>Category:</strong> {{ lessonPlan.lessonPlanCategory }}</p>
+    <p><strong>Status:</strong> {{ lessonPlan.planStatus }}</p>
+    <p><strong>Start:</strong> {{ lessonPlan.startDate | date }}</p>
+    <p><strong>End:</strong> {{ lessonPlan.endDate | date }}</p>
+    <p><strong>Subject:</strong> {{ lessonPlan.subjectName }}</p>
+    <p><strong>Objective:</strong> {{ lessonPlan.objective }}</p>
+    <p><strong>Core Concepts:</strong> {{ lessonPlan.coreConcepts }}</p>
+
+    <div *ngIf="lessonPlan?.filepath">
+      <a [href]="'https://localhost:7053/' + lessonPlan.filepath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">
+        View Attached File
+      </a>
+    </div>
+  </div>
+
+  <!-- Right: Assessments -->
+  <div class="col-md-6 ps-3">
+    <h4 class="fw-bold mb-2">Assessments</h4>
+    <div *ngIf="assessments.length > 0; else noAssessments">
+      <ul class="list-group">
+        <li class="list-group-item" *ngFor="let a of assessments">
+          <strong>{{ a.assessmentName }}</strong><br />
+          <small>{{ a.assessmentType }} - {{ a.assessmentDate | date }}</small><br />
+          <span>Achievable Mark: {{ a.achievableMark }}</span>
+        </li>
+      </ul>
+    </div>
+    <ng-template #noAssessments>
+      <p class="text-muted">No assessments linked to this plan.</p>
+    </ng-template>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-secondary" (click)="close()">Close</button>
+</div>

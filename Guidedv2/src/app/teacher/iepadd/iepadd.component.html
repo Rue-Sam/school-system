@@ -1,0 +1,98 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <!-- Left: IEP Form -->
+    <div class="col-md-8">
+      <div class="card p-4 shadow-sm">
+        <h4 class="mb-4">Create Individualized Education Plan</h4>
+
+        <form (ngSubmit)="onSubmit()">
+          <div class="row g-3">
+            <!-- Learner -->
+            <div class="col-md-6">
+              <label for="learner" class="form-label">Learner</label>
+              <select id="learner" [(ngModel)]="form.learnerId" name="learnerId" class="form-select" required>
+                <option value="">-- Select Learner --</option>
+                <option *ngFor="let l of learners" [value]="l.learnerId">
+                  {{ l.firstName }} {{ l.lastName }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Lesson Plan -->
+            <div class="col-md-6">
+              <label for="lessonPlan" class="form-label">Related Lesson Plan</label>
+              <select id="lessonPlan" [(ngModel)]="form.lessonPlanId" name="lessonPlanId" class="form-select" required>
+                <option value="">-- Select Lesson Plan --</option>
+                <option *ngFor="let lp of lessonPlans" [value]="lp.lessonPlanId">
+                  {{ lp.lessonPlanName }}
+                </option>
+              </select>
+            </div>
+
+            <!-- IEP Name -->
+            <div class="col-md-12">
+              <label for="iepName" class="form-label">IEP Name</label>
+              <input id="iepName" [(ngModel)]="form.iepName" name="iepName" class="form-control" required />
+            </div>
+
+            <!-- Goals -->
+            <div class="col-md-12">
+              <label for="goals" class="form-label">Goals</label>
+              <textarea id="goals" [(ngModel)]="form.goals" name="goals" class="form-control" rows="2" required></textarea>
+            </div>
+
+            <!-- Progress Tracking -->
+            <div class="col-md-12">
+              <label for="progress" class="form-label">Progress Tracking (Optional)</label>
+              <textarea id="progress" [(ngModel)]="form.progressTracking" name="progressTracking" class="form-control" rows="2"></textarea>
+            </div>
+
+            <!-- Description -->
+            <div class="col-md-12">
+              <label for="desc" class="form-label">Description (Optional)</label>
+              <textarea id="desc" [(ngModel)]="form.description" name="description" class="form-control" rows="2"></textarea>
+            </div>
+
+            <!-- Dates -->
+            <div class="col-md-6">
+              <label for="startDate" class="form-label">Start Date</label>
+              <input type="date" id="startDate" [(ngModel)]="form.startDate" name="startDate" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="endDate" class="form-label">End Date</label>
+              <input type="date" id="endDate" [(ngModel)]="form.endDate" name="endDate" class="form-control" required />
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="mt-4 d-flex justify-content-between">
+            <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save IEP</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right: Merit Card -->
+    <div class="col-md-4">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">Assign Merit (Optional)</h5>
+
+        <!-- Merit Dropdown -->
+        <select [(ngModel)]="form.meritId" name="meritId" class="form-select mb-3" (ngModelChange)="onMeritChange($event)">
+          <option value="">-- None --</option>
+          <option *ngFor="let m of merits" [value]="m.meritId">{{ m.name }}</option>
+        </select>
+
+        <!-- Display Selected Merit -->
+        <div *ngIf="selectedMerit" class="border rounded p-3 bg-light">
+          <p><strong>Name:</strong> {{ selectedMerit.name }}</p>
+          <p><strong>Description:</strong> {{ selectedMerit.description }}</p>
+          <p><strong>Points:</strong> {{ selectedMerit.points }}</p>
+          <p><strong>Status:</strong> {{ selectedMerit.progressStatus }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

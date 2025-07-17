@@ -1,0 +1,148 @@
+<div class="container-fluid py-3">
+  <!-- Filter + Action Row -->
+  <div class="row align-items-center mb-3">
+    <!-- Search Input -->
+    <div class="col-md-5 mb-2 mb-md-0">
+      <div class="input-group search-pill">
+        <input
+          [(ngModel)]="searchTerm"
+          type="text"
+          class="form-control rounded-pill ps-4"
+          placeholder="Search by objective or category..."
+          (keyup.enter)="applyFilter()" />
+        <button class="btn btn-search rounded-circle ms-n5" type="button" (click)="applyFilter()">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Spacer -->
+    <div class="col-md-3"></div>
+
+    <!-- Action Buttons with Header -->
+    <div class="col-md-4 d-flex flex-column align-items-center action-btns-section">
+      <div class="w-100 text-center mb-1">
+        <h5 class="fw-semibold">Lesson Plan Actions</h5>
+      </div>
+      <div class="d-flex justify-content-center gap-4 action-btns w-100">
+  <button title="Add Plan"
+          (click)="goToAddLessonPlan()"
+          class="btn p-0 d-flex flex-column align-items-center">
+    <i class="fa-solid fa-plus fa-2x mb-1"></i>
+    <span>Create</span>
+  </button>
+
+  <button title="Update Plan"
+          (click)="onPreviewUpdate(selectedLessonPlan)"
+          [disabled]="!selectedLessonPlan"
+          class="btn p-0 d-flex flex-column align-items-center">
+    <i class="fa-solid fa-pen-to-square fa-2x mb-1"></i>
+    <span>Update</span>
+  </button>
+
+  <button title="Delete Plan"
+          (click)="onDelete(selectedLessonPlan)"
+          [disabled]="!selectedLessonPlan"
+          class="btn p-0 d-flex flex-column align-items-center">
+    <i class="fa-solid fa-trash fa-2x mb-1"></i>
+    <span>Delete</span>
+  </button>
+
+  <button title="View Plan"
+          (click)="openPreviewModal()"
+          [disabled]="!selectedLessonPlan"
+          class="btn p-0 d-flex flex-column align-items-center">
+    <i class="fa-solid fa-eye fa-2x mb-1"></i>
+    <span>View</span>
+  </button>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="row g-2 mb-3">
+    <div class="col-auto">
+      <select [(ngModel)]="selectedStatus" class="form-select">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <select [(ngModel)]="selectedCategory" class="form-select">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of uniqueCategories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button (click)="applyFilter()" class="btn btn-outline-primary">Apply</button>
+    </div>
+    <div class="col-auto">
+      <button (click)="resetFilters()" class="btn btn-outline-secondary">Reset</button>
+    </div>
+  </div>
+
+  <!-- Selected Info -->
+  <div *ngIf="selectedLessonPlan" class="mb-2">
+    <strong>Selected Plan:</strong> {{ selectedLessonPlan.objective }} ({{ selectedLessonPlan.lessonPlanCategory }})
+  </div>
+
+  <!-- Table -->
+  <div class="d-flex">
+    <table class="table table-hover table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Lesson Plan Name</th>
+          <th>Objective</th>
+          <th>Status</th>
+          <th>Subject</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Uploaded</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let plan of pagedLessonPlans"
+            (click)="toggleLessonPlanSelection(plan)"
+            [class.table-active]="plan === selectedLessonPlan">
+          <td>{{ plan.lessonPlanCategory }}</td>
+          <td>{{ plan.lessonPlanName }}</td>
+          <td>{{ plan.objective }}</td>
+          <td>
+            <span [ngClass]="{
+              'text-success': plan.planStatus === 'Active',
+              'text-warning': plan.planStatus === 'Pending',
+              'text-muted': plan.planStatus !== 'Active' && plan.planStatus !== 'Pending'
+            }">●</span>
+            {{ plan.planStatus }}
+          </td>
+          <td>{{ plan.subjectName }}</td>
+          <td>{{ plan.startDate | date:'yyyy-MM-dd' }}</td>
+          <td>{{ plan.endDate | date:'yyyy-MM-dd' }}</td>
+          <td>{{ plan.uploadDate | date:'yyyy-MM-dd' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex align-items-center gap-2 mt-3">
+    <label for="pageSize" class="mb-0">Show</label>
+    <select [(ngModel)]="pageSize" (change)="updatePagedLessonPlans()" id="pageSize" class="form-select w-auto">
+      <option *ngFor="let size of [10, 15, 20]" [value]="size">{{ size }}</option>
+    </select>
+  </div>
+
+  <div class="mt-2">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1" class="btn btn-light">&lsaquo;</button>
+    <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
+      <button (click)="goToPage(i + 1)" [class.active]="currentPage === i + 1" class="btn btn-light">
+        {{ i + 1 }}
+      </button>
+    </ng-container>
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages" class="btn btn-light">&rsaquo;</button>
+  </div>
+</div>

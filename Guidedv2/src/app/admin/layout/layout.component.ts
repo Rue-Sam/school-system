@@ -26,6 +26,7 @@ export class LayoutComponent implements OnInit {
     { route: 'learners', label: 'Learners', icon: 'fa-solid fa-user-graduate' },
     { route: 'employees', label: 'Employees', icon: 'fa-solid fa-user-tie' },
     //{ route: 'schedules', label: 'Schedules', icon: 'fa fa-calendar-week' },
+     { route: 'equipment', label: 'Equipment', icon: 'fa-solid fa-crutch' },
     { route: 'medication', label: 'Medication', icon: 'fa-solid fa-pills' },
     { route: 'therapy', label: 'Therapy', icon: 'fa-solid fa-crutch' },
     { route: 'academic', label: 'Academic', icon: 'fa-solid fa-route' },
