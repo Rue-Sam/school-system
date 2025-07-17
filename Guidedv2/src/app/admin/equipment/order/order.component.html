@@ -1,0 +1,43 @@
+<h2>Place Equipment Order</h2>
+
+<div *ngIf="message" class="alert alert-info">{{ message }}</div>
+
+<div class="form-group">
+  <label for="equipment">Select Equipment</label>
+ <select class="form-control" (change)="onEquipmentChange($event)">
+  <option disabled selected value="">Select...</option>
+  <option *ngFor="let eq of equipmentList" [value]="eq.equipmentId">
+    {{ eq.name }}
+  </option>
+</select>
+
+
+</div>
+
+<div *ngIf="selectedItems.length > 0" class="mt-4">
+  <h5>Order Items</h5>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Equipment</th>
+        <th>Quantity</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of selectedItems; let i = index">
+        <td>{{ getEquipmentName(item.equipmentId) }}</td>
+        <td>
+          <input type="number" class="form-control" [(ngModel)]="item.quantity" [min]="1" />
+        </td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="removeItem(i)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<button class="btn btn-primary mt-3" (click)="placeOrder()" [disabled]="selectedItems.length === 0">
+  Submit Order
+</button>

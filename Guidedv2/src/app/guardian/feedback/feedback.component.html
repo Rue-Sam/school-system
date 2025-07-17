@@ -1,0 +1,48 @@
+<div class="feedback-form">
+  <h2>Provide Feedback</h2>
+
+  <div *ngIf="message" class="alert alert-info">{{ message }}</div>
+
+  <form (ngSubmit)="submitFeedback()">
+    <div class="form-group">
+  <label for="type">Feedback Type</label>
+  <select
+    id="type"
+    class="form-control"
+    [(ngModel)]="selectedType"
+    (change)="onTypeChange($event)"
+    name="selectedType"
+    required
+  >
+    <option value="" disabled selected>Select feedback type</option>
+    <option *ngFor="let type of feedbackTypes" [value]="type">{{ type }}</option>
+    <option value="Custom">Custom</option>
+  </select>
+</div>
+<div class="form-group" *ngIf="showCustomType">
+  <label for="customType">Custom Type</label>
+  <input
+    type="text"
+    id="customType"
+    class="form-control"
+    [(ngModel)]="feedback.feedbackType"
+    name="feedbackType"
+    required
+  />
+</div>
+
+    <div class="form-group">
+      <label for="desc">Description</label>
+      <textarea
+        id="desc"
+        [(ngModel)]="feedback.description"
+        name="description"
+        rows="4"
+        required
+        class="form-control"
+      ></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Submit</button>
+  </form>
+</div>

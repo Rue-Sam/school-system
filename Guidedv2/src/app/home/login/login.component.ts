@@ -5,6 +5,7 @@ import { UserService } from '../../services/user.service';
 import Swal from 'sweetalert2';
 import { LearnerService } from '../../services/learner.service';
 import { EmployeeService } from '../../services/employee.service';
+import { getUserRoleFromToken } from '../../teacher/token.utils';
 
 @Component({
   selector: 'app-login',
@@ -37,10 +38,10 @@ export class LoginComponent {
         this.userService.saveToken(response.token);
         this.userService.saveUser(response.user);
 
-        const role = response.user?.roles?.[0];
+       const role = getUserRoleFromToken();
         const userId = response.user?.id || response.user?.userId; // Adjust as needed
 
-        if (role === 'learner') {
+        if (role === 'Learner') {
           this.learnerService.getLearnerById(userId).subscribe(learner => {
             this.loggedlearner = learner;
             localStorage.setItem('loggedlearner', JSON.stringify(learner));
@@ -48,7 +49,7 @@ export class LoginComponent {
             Swal.fire({
               position: "top-end",
               icon: 'success',
-              text: 'welcome ' + this.loggedlearner?.firstName,
+              text: 'welcome guardian of' + this.loggedlearner?.firstName ,
               timer: 1800, 
               timerProgressBar: true,
               showConfirmButton: false,
@@ -70,10 +71,11 @@ export class LoginComponent {
             });
             // Route based on role
             if (role === 'Admin') this.router.navigate(['admin']);
-            else if (role === 'therapist') this.router.navigate(['therapist']);
-            else if (role === 'nurse') this.router.navigate(['nurse']);
-            else if (role === 'maintenance') this.router.navigate(['maintenance']);
-            else if (role === 'teacher') this.router.navigate(['teacher']);
+            else if (role === 'Therapist') this.router.navigate(['therapist']);
+            else if (role === 'Nurse') this.router.navigate(['nurse']);
+            else if (role === 'Maintenance') this.router.navigate(['maintenance']);
+            else if (role === 'Teacher') this.router.navigate(['teacher']);
+            
             else this.router.navigate(['/']);
           });
         }

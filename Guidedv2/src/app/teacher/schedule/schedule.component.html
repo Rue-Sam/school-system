@@ -1,0 +1,46 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <!-- Calendar View -->
+    <div class="col-lg-8 mb-4">
+      <div class="card p-3 shadow-sm">
+        <h4 class="mb-3">Assessment Calendar</h4>
+        <mwl-calendar-month-view
+          [viewDate]="viewDate"
+          [events]="events"
+          [activeDayIsOpen]="activeDayIsOpen"
+          (dayClicked)="dayClicked($event.day)"
+          (eventClicked)="handleEventClick($event.event)">
+        </mwl-calendar-month-view>
+      </div>
+    </div>
+
+    <!-- Assessment Cards for Selected Day -->
+    <div class="col-lg-4">
+      <div class="card p-3 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5>Assessments on {{ selectedDate | date:'MMM dd, yyyy' }}</h5>
+          <button class="btn btn-sm btn-primary" (click)="openAddModal()">+ Add</button>
+        </div>
+
+        <div *ngFor="let a of selectedDayAssessments" class="border rounded mb-2 p-2">
+          <div class="fw-bold">{{ a.assessmentName }}</div>
+          <div>{{ a.assessmentType }} | {{ a.achievableMark }} marks</div>
+          <div class="text-muted small">{{ a.assessmentDate | date:'shortDate' }}</div>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-sm btn-outline-secondary" (click)="openEditModal(a)">Update</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="confirmDelete(a)">Delete</button>
+          </div>
+        </div>
+
+        
+
+
+
+
+        <div *ngIf="selectedDayAssessments.length === 0" class="text-muted">
+          No assessments on this day.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
