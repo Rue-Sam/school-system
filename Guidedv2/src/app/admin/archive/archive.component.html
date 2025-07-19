@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <h3>Archived Users</h3>
+
+  <!-- Filter Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'all'" (click)="loadArchives('all')">All</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'learners'" (click)="loadArchives('learners')">Learners</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'employees'" (click)="loadArchives('employees')">Employees</button>
+    </li>
+  </ul>
+
+  <!-- Archives Table -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>User ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Archived By</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let archive of archives">
+        <td>{{ archive.userId }}</td>
+        <td>{{ archive.user.userName }}</td>
+        <td>{{ archive.user.email }}</td>
+        <td>{{ archive.archivedBy }}</td>
+        <td>{{ archive.archiveDate | date:'short' }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="confirmDelete(archive.userId)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

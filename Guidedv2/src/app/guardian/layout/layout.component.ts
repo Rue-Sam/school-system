@@ -20,15 +20,18 @@ export class LayoutComponent implements OnInit {
 
   navItems: NavItem[] = [
     { route: 'dashboard', label: 'Dashboard', icon: 'fa fa-tachometer-alt' },
-    { route: 'class-list', label: 'Class', icon: 'fa-solid fa-user-graduate' },
-    { route: 'lesson-plan', label: 'Lesson Plans', icon: 'fa-solid fa-user-tie' },
+    { route: 'learners-routine', label: 'Learner Routine', icon: 'fa-solid fa-user-graduate' },
+    //{ route: 'lesson-plan', label: 'Lesson Plans', icon: 'fa-solid fa-user-tie' },
     { route: 'feedback', label: 'Feedback', icon: 'fa-solid fa-user-tie' },
-    { route: 'schedules', label: 'Schedules', icon: 'fa fa-calendar-week' },
     
+    { route: 'schedules', label: 'Consultation', icon: 'fa fa-calendar-week' },
+    { route: 'prescription-notes', label: 'Prescription Notes', icon: 'fa-solid fa-pills' },
+   
     { route: 'equipmentissue', label: 'Equipment', icon: 'fa-solid fa-box-archive' },
+    { route: 'learner-medication-levels', label: 'Medication', icon: 'fa fa-calendar-week' },
     { route: 'reports', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
   ];
-
+//prescription-notes
   notificationCount = 2;
   notifications = [
     {

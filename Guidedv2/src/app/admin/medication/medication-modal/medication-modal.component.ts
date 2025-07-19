@@ -2,6 +2,10 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Medication } from '../../../models/medication';
+import { MedicationService } from '../../../services/medication.service';
+import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
+
 
 @Component({
   selector: 'app-medication-modal',
@@ -10,49 +14,71 @@ import { Medication } from '../../../models/medication';
   styleUrl: './medication-modal.component.scss'
 })
 export class MedicationModalComponent implements OnInit {
-  medicationForm: FormGroup;
+  medicationForm!: FormGroup;
   isEditMode: boolean = false;
   selectedFile: File | null = null;
+  medicationTypes: string[] = ['Tablet', 'Capsule', 'Liquid', 'Injection', 'Other'];
+
 
   constructor(
+    private medicationService: MedicationService,
     private fb: FormBuilder,
+    private router: Router,
     private dialogRef: MatDialogRef<MedicationModalComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: Medication | null
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    this.isEditMode = !!data;
-    this.medicationForm = this.fb.group({
-      medicationName: [data?.medicationName || '', Validators.required],
-      description: [data?.description || ''],
-      dosage: [data?.dosage || ''],
-      medicationType: [data?.medicationType || ''],
-      file: [null]
-    });
+    
   }
 
-  ngOnInit(): void {}
 
-  onFileChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input?.files?.length) {
-      this.selectedFile = input.files[0];
+  ngOnInit(): void {
+    this.medicationForm = this.fb.group({
+      medicationId: [null],
+      medicationName: ['', Validators.required],
+      description: [''],
+      dosage: [''],
+      medicationType: ['', Validators.required],
+      initialStockCount: [0, [Validators.required, Validators.min(0)]]
+    });
+
+    if (this.data?.medication) {
+      this.isEditMode = true;
+      this.medicationForm.patchValue({
+        ...this.data.medication,
+        initialStockCount: this.data.medication.stockCount || 0
+      });
     }
   }
 
   onSubmit(): void {
-    const formValue = this.medicationForm.value;
-    const formData = new FormData();
-    formData.append('medicationName', formValue.medicationName);
-    formData.append('description', formValue.description);
-    formData.append('dosage', formValue.dosage);
-    formData.append('medicationType', formValue.medicationType);
+    if (this.medicationForm.invalid) return;
 
-    if (this.selectedFile) {
-      formData.append('file', this.selectedFile);
+    const payload = this.medicationForm.value;
+
+    if (this.isEditMode) {
+      this.medicationService.updateMedication(payload.medicationId, payload).subscribe({
+        next: () => {
+          Swal.fire('Success', 'Medication updated successfully.', 'success');
+          this.dialogRef.close(true);
+          this.router.navigate(['/admin/medication']);
+        },
+        error: () => {
+          Swal.fire('Error', 'Failed to update medication.', 'error');
+        }
+      });
+    } else {
+      this.medicationService.addMedication(payload).subscribe({
+        next: () => {
+          Swal.fire('Success', 'Medication added successfully.', 'success');
+          this.dialogRef.close(true);
+          this.router.navigate(['/a-medication']);
+        },
+        error: () => {
+          Swal.fire('Error', 'Failed to add medication.', 'error');
+        }
+      });
     }
-
-    this.dialogRef.close(formData);
   }
-
   onCancel(): void {
     this.dialogRef.close();
   }

@@ -1,0 +1,12 @@
+<div class="d-flex justify-content-end mb-3">
+  <select [(ngModel)]="selectedType" class="form-select w-auto me-2">
+    <option value="">All Types</option>
+    <option value="Tablet">Tablet</option>
+    <option value="Capsule">Capsule</option>
+    <option value="Liquid">Liquid</option>
+    <option value="Injection">Injection</option>
+    
+  </select>
+
+  <button class="btn btn-primary" (click)="downloadPdf()">Download PDF</button>
+</div>

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { CreateOrder } from '../models/equipment';
-import { Equipment } from '../models/equipment';
+import { CreateOrderDto  } from '../models/equipment';
+import { Equipment, Supplier, ConfirmDeliveryDto } from '../models/equipment';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -12,10 +12,24 @@ export class EquipmentService {
   private apiUrl = 'https://localhost:7053/api/Equipment';
 
   constructor(private http: HttpClient) {}
-
-  placeOrder(order: CreateOrder): Observable<any> {
+ getAllSuppliers(): Observable<Supplier[]> {
+    return this.http.get<Supplier[]>(`${this.apiUrl}/suppliers`);
+  }
+  placeEquipmentOrder(order: CreateOrderDto ): Observable<any> {
     return this.http.post(`${this.apiUrl}/order`, order);
   }
+  updateOrderStatus(orderId: number, status: string) {
+  return this.http.put<{ message: string }>(
+    `${this.apiUrl}/${orderId}/status`,
+    { status }
+  );
+}
+// order.service.ts
+getAllOrders() {
+  return this.http.get<any[]>(`${this.apiUrl}/orders`);
+}
+
+
   getAllEquipment(): Observable<Equipment[]> {
     return this.http.get<Equipment[]>(this.apiUrl);
   }
@@ -31,11 +45,8 @@ export class EquipmentService {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
 
-  confirmDelivery(orderId: number, deliveryDate: Date): Observable<any> {
-  return this.http.post(
-    `${this.apiUrl}/order/${orderId}/confirm`,
-    { deliveryDate }
-  );
+  confirmUnifiedDelivery(payload: ConfirmDeliveryDto) {
+  return this.http.post<any>(`${this.apiUrl}/confirm-delivery`, payload);
 }
 
 }

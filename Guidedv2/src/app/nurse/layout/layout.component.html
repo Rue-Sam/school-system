@@ -1,1 +1,114 @@
-<p>layout works!</p>
+<div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar bg-primary text-white d-flex flex-column p-0 border-0" [class.open]="sidebarOpen">
+        <div class="sidebar-header p-3 border-bottom">
+            <a (click)="navigateTo('dashboard')" class="d-flex align-items-center text-white text-decoration-none">
+                <img src="assets/logo.png" alt="GUIDED Logo" class="logo-image me-2" />
+
+            </a>
+        </div>
+        <ul class="nav nav-pills pt-5 flex-column mb-auto nav-menu">
+            <li *ngFor="let item of navItems" class="nav-item" [class.active]="activeRoute === item.route"
+                [class.above-active]="isAboveActive(item.route)" [class.below-active]="isBelowActive(item.route)">
+                <a (click)="navigateTo(item.route)" class="nav-link gap-2 align-items-center text-white">
+                    <i [class]="item.icon + ' me-2'"></i>
+                    <span>{{ item.label }}</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer p-3 border-top">
+            <button class="btn btn-outline-light w-100 d-flex align-items-center">
+                <i class="fa-solid fa-circle-info me-2"></i>
+                <span>Need Help?</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content flex-grow-1">
+        <div class="content-header d-flex align-items-center justify-content-between p-3 border-bottom">
+            <!-- Sidebar Toggler for Mobile -->
+             <div class="d-flex col-3 d-lg-none" >
+                 <button class="admin-sidebar-toggler d-lg-none me-3" type="button" (click)="sidebarOpen = !sidebarOpen"
+                     [attr.aria-expanded]="sidebarOpen">
+                     <span class="bar bar1"></span>
+                     <span class="bar bar2"></span>
+                     <span class="bar bar3"></span>
+                 </button>
+             </div>
+            <!-- Breadcrumbs (hidden on mobile) -->
+            <div class="breadcrumbs d-none d-lg-flex" style="flex: 1 1 0;">
+                <h6 class="mb-0">Admin / {{ getPageTitle() }}</h6>
+            </div>
+            <!-- Search Bar -->
+            
+            <!-- Quick Links -->
+            <div class="quick-links d-flex align-items-center gap-3 flex-grow-1 justify-content-center" style="flex: 1 1 0;">
+                <!-- Notification Dropdown -->
+                <div class="dropdown">
+                    <button class="btn p-0 position-relative notification-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa fa-bell"></i>
+                        <span class="badge notification-badge">{{ notificationCount || 0 }}</span>
+                    </button>
+                    <div class="dropdown-menu notification-dropdown p-0">
+                        <div class="notification-header px-4 py-2">
+                          <strong>ALERTS CENTER</strong>
+                        </div>
+                        <div *ngFor="let n of notifications" class="notification-item d-flex align-items-start px-3 py-3">
+                          <div>
+                            <div class="notification-date mb-1 text-muted small">{{ n.date }}</div>
+                            <div class="notification-text fw-semibold">{{ n.text }}</div>
+                          </div>
+                        </div>
+                        <div *ngIf="!notifications?.length" class="px-4 py-3 text-center text-muted">
+                          No notifications
+                        </div>
+                        <div class="notification-footer text-center py-2">
+                          <a href="#" class="show-all-alerts">Show All Alerts</a>
+                        </div>
+                      </div>
+                </div>
+                <i class="fa fa-calendar"></i>
+                <i class="fa fa-comments"></i>
+            </div>
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown ms-3" style="flex: 1 1 0;">
+              <div class="dropdown d-flex align-items-center">
+                <div class="d-flex flex-column align-items-end me-2">
+                  <span class="profile-username">{{ userName }}</span>
+                  <span class="profile-role text-muted small">{{ userRole }}</span>
+                </div>
+                <i class="fa-solid fa-circle-user profile-picture"></i>
+                <a class="dropdown-toggle ms-2" data-bs-toggle="dropdown" href="#"></a>
+                <ul class="dropdown-menu profile-menu dropdown-menu-end mt-2">
+                  <li>
+                    <a class="dropdown-item d-flex align-items-center" href="#">
+                      <i class="fa fa-user me-2"></i> Profile
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item d-flex align-items-center" href="#">
+                      <i class="fa fa-cog me-2"></i> Settings
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item d-flex align-items-center" href="#">
+                      <i class="fa fa-list me-2"></i> Activity Log
+                    </a>
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li>
+                    <a class="dropdown-item d-flex align-items-center" (click)="logout()" href="#">
+                      <i class="fa fa-sign-out-alt me-2"></i> Logout
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+        </div>
+        <div class="content-body p-4">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+
+</div>
