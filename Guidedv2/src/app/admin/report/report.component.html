@@ -1,12 +1,16 @@
-<div class="d-flex justify-content-end mb-3">
-  <select [(ngModel)]="selectedType" class="form-select w-auto me-2">
-    <option value="">All Types</option>
-    <option value="Tablet">Tablet</option>
-    <option value="Capsule">Capsule</option>
-    <option value="Liquid">Liquid</option>
-    <option value="Injection">Injection</option>
-    
-  </select>
 
-  <button class="btn btn-primary" (click)="downloadPdf()">Download PDF</button>
+
+<div class="container mt-4">
+  <h3 class="mb-4">Available Reports</h3>
+
+  <div class="row">
+    <div class="col-md-6 mb-3" *ngFor="let report of reportOptions">
+      <div class="card shadow-sm p-3">
+        <h5 class="card-title">{{ report.label }}</h5>
+        <button class="btn btn-primary mt-2" (click)="navigateTo(report.route)">
+          Open Report
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

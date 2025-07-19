@@ -74,6 +74,8 @@ import { ReportComponent as AdminReportComponent } from './admin/report/report.c
 import { PrescriptionNotesComponent } from './guardian/prescription-notes/prescription-notes.component';
 import { LearnerRoutineComponent } from './guardian/learner-routine/learner-routine.component';
 import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-levels/learner-medication-levels.component';
+import { MedicationReportComponent } from './reports/medication-report/medication-report.component';
+import { ReportComponent } from './guardian/report/report.component';
 
 
 @NgModule({
@@ -134,6 +136,8 @@ import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-
     PrescriptionNotesComponent,
     LearnerRoutineComponent,
     LearnerMedicationLevelsComponent,
+    MedicationReportComponent,
+    ReportComponent,
    
   ],
   imports: [
