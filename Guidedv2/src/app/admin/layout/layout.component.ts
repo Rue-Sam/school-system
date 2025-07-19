@@ -30,8 +30,8 @@ export class LayoutComponent implements OnInit {
     { route: 'medication', label: 'Medication', icon: 'fa-solid fa-pills' },
     { route: 'therapy', label: 'Therapy', icon: 'fa-solid fa-crutch' },
     { route: 'academic', label: 'Academic', icon: 'fa-solid fa-route' },
-    //{ route: 'archives', label: 'Archives', icon: 'fa-solid fa-box-archive' },
-    //{ route: 'reports', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
+    { route: 'archive', label: 'Archives', icon: 'fa-solid fa-box-archive' },
+    { route: 'reports', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
   ];
 
   notificationCount = 2;

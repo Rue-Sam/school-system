@@ -3,6 +3,8 @@ import { MedicationService } from '../../services/medication.service';
 import { Medication } from '../../models/medication';
 import { MatDialog } from '@angular/material/dialog';
 import { MedicationModalComponent } from './medication-modal/medication-modal.component';
+import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-medication',
@@ -21,7 +23,8 @@ export class MedicationComponent  implements OnInit {
   totalPages = 1;
 
   constructor(private medicationService: MedicationService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -34,7 +37,9 @@ export class MedicationComponent  implements OnInit {
         this.medications = data;
         this.updatePagedList();
       },
-      error: (err) => console.error(err)
+      error: () => {
+        Swal.fire('Error', 'Failed to load medication list.', 'error');
+      }
     });
   }
 
@@ -68,12 +73,21 @@ export class MedicationComponent  implements OnInit {
 
   openAddModal(): void {
     const dialogRef = this.dialog.open(MedicationModalComponent, {
-      width: '500px',
+       width: '600px',
       data: { mode: 'add' }
     });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result === 'refresh') this.loadMedication();
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === true) {
+        // Refresh the list only if modal returned true (successful add/edit)
+        this.loadMedication();
+         Swal.fire({
+          icon: 'success',
+          title: 'Medication added successfully',
+          timer: 1500,
+          showConfirmButton: false
+        });
+      }
     });
   }
 
@@ -84,24 +98,48 @@ export class MedicationComponent  implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result === 'refresh') this.loadMedication();
+      if (result === 'refresh') {
+        this.loadMedication();
+        Swal.fire({
+          icon: 'success',
+          title: 'Medication updated successfully',
+          timer: 1500,
+          showConfirmButton: false
+        });
+      }
     });
   }
 
   onDelete(med: Medication): void {
-    if (confirm(`Delete ${med.medicationName}?`)) {
-      this.medicationService.deleteMedication(med.medicationId).subscribe({
-        next: () => {
-          this.loadMedication();
-          this.selectedMedication = null;
-        },
-        error: err => console.error(err)
-      });
-    }
+    Swal.fire({
+      title: `Delete "${med.medicationName}"?`,
+      text: "This action cannot be undone.",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete it!',
+      cancelButtonText: 'Cancel'
+    }).then(result => {
+      if (result.isConfirmed) {
+        this.medicationService.deleteMedication(med.medicationId).subscribe({
+          next: () => {
+            this.loadMedication();
+            this.selectedMedication = null;
+            Swal.fire('Deleted!', `"${med.medicationName}" has been deleted.`, 'success');
+          },
+          error: () => {
+            Swal.fire('Error', 'Failed to delete medication.', 'error');
+          }
+        });
+      }
+    });
   }
 
   orderMedication(): void {
-    // Optional: route or open dialog for medication ordering
-    console.log('Ordering:', this.selectedMedication);
-  }
+   if (!this.selectedMedication) return;
+
+  this.router.navigate(['/admin/order','medication'], {
+    queryParams: { selectedId: this.selectedMedication.medicationId }
+  });
+}
+ 
 }

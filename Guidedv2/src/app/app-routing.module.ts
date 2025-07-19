@@ -22,10 +22,11 @@ import { AddfileComponent as AdminAddMedicalFile } from './admin/learners/addfil
 import { FileComponent as AdminViewMedicalFile  } from './admin/learners/file/file.component';
 
 import { MedicationComponent as AdminMedicationComponent } from './admin/medication/medication.component';
+import { MedicationComponent as NurseMedicationComponent } from './nurse/medication/medication.component';
 import { TherapyComponent as AdminTherapyComponent } from './admin/therapy/therapy.component';
 import { AcademicComponent as AdminAcademicComponent } from './admin/academic/academic.component';
 import { EquipmentComponent } from './admin/equipment/equipment.component';
-import { OrderComponent as EquipmentOrderComponent } from './admin/equipment/order/order.component';
+import { OrderComponent   } from './admin/equipment/order/order.component';
 
 import { LayoutComponent as TeacherLayoutComponent } from './teacher/layout/layout.component';
 import { ClassListComponent } from './teacher/class-list/class-list.component';
@@ -54,6 +55,18 @@ import { DashboardComponent as NurseDashboardComponent } from './nurse/dashboard
 import { DashboardComponent as GuardianDashboardComponent } from './guardian/dashboard/dashboard.component';
 import { DashboardComponent as MaintenanceDashboardComponent } from './maintenance/dashboard/dashboard.component';
 
+import { OrderListComponent as EquipmentOrderListComponent } from './admin/equipment/order/order-list/order-list.component';
+import { LearnerPrescriptionNotesComponent } from './nurse/medication/learner-prescription-notes/learner-prescription-notes.component';
+import { LearnermedicationComponent } from './nurse/medication/learnermedication/learnermedication.component';
+import { ArchiveComponent } from './admin/archive/archive.component';
+import { ReportComponent as AdminReportComponent } from './admin/report/report.component';
+import { PrescriptionNotesComponent } from './guardian/prescription-notes/prescription-notes.component';
+import { LearnerRoutineComponent } from './guardian/learner-routine/learner-routine.component';
+import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-levels/learner-medication-levels.component';
+
+
+
+
 const routes: Routes = [
   //landing page
   { path: '', redirectTo: '/home', pathMatch: 'full' }, 
@@ -77,7 +90,10 @@ const routes: Routes = [
       { path: 'therapy', component: AdminTherapyComponent }, // Therapy component in admin
       { path: 'academic', component: AdminAcademicComponent }, // Academic component in admin
       { path: 'equipment', component: EquipmentComponent }, // Equipment component in admin
-      { path: 'equipment/order', component: EquipmentOrderComponent }, // Order equipment component in admin
+      { path: 'order/:orderType', component: OrderComponent }, // Order equipment component in admin
+      { path: 'equipment/order/order-list', component: EquipmentOrderListComponent }, // Order list component in admin
+      { path: 'archive', component: ArchiveComponent }, // Archive component in admin
+      { path: 'reports', component: AdminReportComponent }, // Reports component in admin
       
 
     ]
@@ -99,6 +115,8 @@ const routes: Routes = [
       { path: 'schedules', component: ScheduleComponent }, // Schedule component in teacher
       { path: 'schedulemodal', component: ScheduleModalComponent }, // Schedule modal component in teacher
       { path: 'lesson-plan/details/:id', component: LessonPlanDetailsComponent }, // Lesson plan details component in teacher
+
+      
       // Add more teacher routes as needed
     ]
   },
@@ -118,6 +136,10 @@ const routes: Routes = [
     children: [
       {path: '', component: NurseDashboardComponent}, // Default route for nurse
       { path: 'dashboard', component: NurseDashboardComponent },
+      { path: 'medication', component: NurseMedicationComponent }, // Learners component in nurse
+      { path: 'learners/:id/prescription-notes', component: LearnerPrescriptionNotesComponent },
+      { path: 'medication/learner-medication', component: LearnermedicationComponent },
+
     ]
   },
   //Define components from guardian view here
@@ -129,6 +151,9 @@ const routes: Routes = [
       { path: 'dashboard', component: GuardianDashboardComponent },
       { path: 'feedback', component: FeedbackComponent }, // Feedback component in guardian
       { path: 'equipmentissue', component: EquipmentissueComponent }, // Equipment issue component in guardian
+      { path: 'prescription-notes', component: PrescriptionNotesComponent }, // Prescription notes component in guardian
+      { path: 'learners-routine', component: LearnerRoutineComponent }, // routine  for specific learner
+      { path: 'learner-medication-levels', component: LearnerMedicationLevelsComponent }, // Medication levels for specific learner
     ]
   },
   //Define components from maintenance personnel view here

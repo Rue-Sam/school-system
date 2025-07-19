@@ -1,0 +1,93 @@
+<div class="container mt-4">
+  <h4 class="mb-3">Prescription Notes</h4>
+
+  <!-- Add Note Button -->
+  <div class="d-flex justify-content-end mb-3">
+    <button class="btn btn-success" (click)="openAddModal()">Add Note</button>
+  </div>
+
+  <!-- Prescription Notes Table -->
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Medication</th>
+        <th>Instructions</th>
+        <th>Notes</th>
+        <th>Date</th>
+        <th>File</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let note of notes">
+        <td>{{ note.medicationName }}</td>
+        <td>{{ note.administrationInstructions }}</td>
+        <td>{{ note.additionalNotes }}</td>
+        <td>{{ note.timestamp | date:'short' }}</td>
+        <td>
+          <a *ngIf="note.filePath" [href]="getFileUrl(note.filePath)" target="_blank" class="btn btn-sm btn-outline-primary">
+            View
+          </a>
+        </td>
+        <td>
+          <button class="btn btn-outline-info btn-sm" (click)="openEditModal(note)">Edit</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Add/Update Prescription Note Modal -->
+<div class="modal fade" id="noteFormModal" tabindex="-1" aria-labelledby="noteFormModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <form [formGroup]="noteForm" (ngSubmit)="submitNote()" enctype="multipart/form-data" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="noteFormModalLabel">
+          {{ isEditing ? 'Update' : 'Add' }} Prescription Note
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Medication Dropdown -->
+        <div class="mb-3">
+          <label class="form-label">Medication</label>
+          <select class="form-select" formControlName="medicationId" [disabled]="isEditing">
+            <option *ngFor="let med of medications" [value]="med.medicationId">{{ med.medicationName }}</option>
+          </select>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mb-3">
+          <label class="form-label">Administration Instructions</label>
+          <textarea class="form-control" formControlName="administrationInstructions" rows="2"></textarea>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="mb-3">
+          <label class="form-label">Additional Notes</label>
+          <textarea class="form-control" formControlName="additionalNotes" rows="2"></textarea>
+        </div>
+
+        <!-- File Upload -->
+        <div class="mb-3">
+          <label class="form-label">Upload File</label>
+          <input type="file" class="form-control" (change)="onFileChange($event)">
+        </div>
+
+        <!-- File Preview -->
+        <div *ngIf="filePreviewUrl" class="mb-3">
+          <label class="form-label">Preview:</label>
+          <iframe *ngIf="filePreviewUrl.endsWith('.pdf')" [src]="filePreviewUrl" width="100%" height="400px"></iframe>
+          <img *ngIf="!filePreviewUrl.endsWith('.pdf')" [src]="filePreviewUrl" alt="preview" class="img-fluid rounded" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">
+          {{ isEditing ? 'Update' : 'Add' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="container mt-4" *ngIf="routine">
+  <h4>Learner Routine</h4>
+
+  <div class="card mt-3 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">{{ routine.taskName }}</h5>
+      <p class="card-text"><strong>Description:</strong> {{ routine.description }}</p>
+      <p class="card-text"><strong>Time:</strong> {{ routine.taskForTime }}</p>
+      <p class="card-text"><strong>Repetition:</strong> {{ routine.repetition }}</p>
+    </div>
+  </div>
+</div>

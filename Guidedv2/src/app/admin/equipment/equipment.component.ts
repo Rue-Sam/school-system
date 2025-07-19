@@ -4,6 +4,7 @@ import { Equipment } from '../../models/equipment';
 import { MatDialog } from '@angular/material/dialog';
 import { EquipmentModalComponent } from './equipment-modal/equipment-modal.component';
 import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
 
 
 @Component({
@@ -44,6 +45,7 @@ export class EquipmentComponent implements OnInit {
       error: err => {
         console.error(err);
         this.loading = false;
+        Swal.fire('Error', 'Failed to load equipment list.', 'error');
       }
     });
   }
@@ -82,6 +84,12 @@ export class EquipmentComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) this.loadEquipment();
+      Swal.fire({
+      icon: 'success',
+      title: `Equipment added successfully`,
+      timer: 1500,
+      showConfirmButton: false
+    });
     });
   }
 
@@ -93,19 +101,44 @@ export class EquipmentComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) this.loadEquipment();
+      Swal.fire({
+      icon: 'success',
+      title: `Equipment updated successfully`,
+      timer: 1500,
+      showConfirmButton: false
     });
+    });
+    
   }
 
   onDelete(eq: Equipment): void {
-    if (!confirm(`Delete "${eq.name}"?`)) return;
-    this.equipmentService.deleteEquipment(eq.equipmentId).subscribe(() => this.loadEquipment());
-  }
+  Swal.fire({
+    title: `Delete "${eq.name}"?`,
+    text: "This action cannot be undone.",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes, delete it!',
+    cancelButtonText: 'Cancel'
+  }).then(result => {
+    if (result.isConfirmed) {
+      this.equipmentService.deleteEquipment(eq.equipmentId).subscribe({
+        next: () => {
+          this.loadEquipment();
+          Swal.fire('Deleted!', `"${eq.name}" has been deleted.`, 'success');
+        },
+        error: () => {
+          Swal.fire('Error', 'Failed to delete equipment.', 'error');
+        }
+      });
+    }
+  });
+}
 
 
   orderEquipment(): void {
   if (!this.selectedEquipment) return;
 
-  this.router.navigate(['/admin/equipment/order'], {
+  this.router.navigate(['/admin/order','/equipment'], {
     queryParams: { selectedId: this.selectedEquipment.equipmentId }
   });
 }

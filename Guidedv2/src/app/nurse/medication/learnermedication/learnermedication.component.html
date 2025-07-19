@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <h3 class="mb-3">View Learner Medication</h3>
+<button 
+  class="btn btn-warning mb-3" 
+  (click)="requestMedication()" 
+  [disabled]="!selectedLearnerId">
+  Request Prescribed Medication
+</button>
+
+  <div class="form-group mb-3">
+    <label>Select Learner:</label>
+    <select class="form-select" [(ngModel)]="selectedLearnerId" (change)="fetchMedications()">
+      <option value="">-- Choose Learner --</option>
+      <option *ngFor="let learner of learners" [value]="learner.learnerId">
+        {{ learner.firstName }} {{ learner.lastName }}
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="medications.length > 0">
+    <h5 class="mt-4">Medications for Learner:</h5>
+    <table class="table table-bordered table-striped mt-3">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Dosage</th>
+          <th>Type</th>
+          <th>Latest Instructions</th>
+          <th>Prescribed On</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let med of medications">
+          <td>{{ med.medicationName }}</td>
+          <td>{{ med.dosage || 'N/A' }}</td>
+          <td>{{ med.medicationType || 'N/A' }}</td>
+          <td>{{ med.latestInstructions }}</td>
+          <td>{{ med.prescribedOn | date:'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,43 +1,49 @@
-<h2>Place Equipment Order</h2>
+<h2>Place {{ orderType | titlecase }} Order</h2>
 
-<div *ngIf="message" class="alert alert-info">{{ message }}</div>
-
-<div class="form-group">
-  <label for="equipment">Select Equipment</label>
- <select class="form-control" (change)="onEquipmentChange($event)">
-  <option disabled selected value="">Select...</option>
-  <option *ngFor="let eq of equipmentList" [value]="eq.equipmentId">
-    {{ eq.name }}
-  </option>
-</select>
-
-
+<div class="mb-3">
+  <label for="supplier">Select Supplier</label>
+  <select id="supplier" class="form-select" [(ngModel)]="supplierId">
+    <option value="" disabled selected>Select a supplier</option>
+    <option *ngFor="let s of suppliers" [value]="s.supplierId">{{ s.supplierName }}</option>
+  </select>
 </div>
 
-<div *ngIf="selectedItems.length > 0" class="mt-4">
-  <h5>Order Items</h5>
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Equipment</th>
-        <th>Quantity</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let item of selectedItems; let i = index">
-        <td>{{ getEquipmentName(item.equipmentId) }}</td>
-        <td>
-          <input type="number" class="form-control" [(ngModel)]="item.quantity" [min]="1" />
-        </td>
-        <td>
-          <button class="btn btn-danger btn-sm" (click)="removeItem(i)">Remove</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+<div class="mb-3">
+  <label>Description</label>
+  <input type="text" class="form-control" [(ngModel)]="description" />
 </div>
 
-<button class="btn btn-primary mt-3" (click)="placeOrder()" [disabled]="selectedItems.length === 0">
-  Submit Order
-</button>
+<div class="mb-4">
+  <label>Select {{ orderType | titlecase }}</label>
+  <div class="row">
+    <div
+      class="col-md-4 mb-3"
+      *ngFor="let item of itemList">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">{{ getItemName(item) }}</h5>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch"
+                     [checked]="isItemSelected(item)" 
+                     (change)="toggleSelection(item)" />
+            </div>
+          </div>
+
+          <div *ngIf="isItemSelected(item)" class="mt-3">
+            <label>Quantity:</label>
+            <input
+              type="number"
+              class="form-control"
+              [value]="getItemQuantity(item)"
+              (input)="handleQuantityInput($event, item)"
+              min="1"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="btn btn-primary" (click)="placeOrder()">Submit Order</button>

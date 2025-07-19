@@ -1,0 +1,32 @@
+<h2>View Learner Prescription Notes</h2>
+
+<div class="mb-3">
+  <label for="learnerSelect" class="form-label">Select Learner</label>
+  <select id="learnerSelect" class="form-select" [(ngModel)]="selectedLearnerId" (change)="onSelectLearner()">
+    <option value="">-- Select Learner --</option>
+    <option *ngFor="let learner of learners" [value]="learner.learnerId">
+      {{ learner.firstName }} {{ learner.lastName }}
+    </option>
+  </select>
+</div>
+
+<div *ngIf="loading" class="alert alert-info">Loading notes...</div>
+<div *ngIf="!loading && selectedLearnerId && notes.length === 0" class="alert alert-warning">
+  No prescription notes available for this learner.
+</div>
+
+<div *ngIf="notes.length > 0" class="row">
+  <div class="col-md-6 mb-3" *ngFor="let note of notes">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ note.medicationName }}</h5>
+        <p><strong>Instructions:</strong> {{ note.administrationInstructions }}</p>
+        <p *ngIf="note.additionalNotes"><strong>Notes:</strong> {{ note.additionalNotes }}</p>
+        <p><strong>Date:</strong> {{ formatDate(note.timestamp) }}</p>
+        <a *ngIf="note.filePath" [href]="'/' + note.filePath" target="_blank" class="btn btn-sm btn-outline-primary">
+          📎 View Attachment
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

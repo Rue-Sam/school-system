@@ -13,6 +13,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { NgChartsModule } from 'ng2-charts';
 
 
 
@@ -36,7 +37,8 @@ import { ContactComponent } from './home/contact/contact.component';
 import { LoginComponent } from './home/login/login.component';
 import { LearnersComponent } from './admin/learners/learners.component';
 import { EmployeesComponent } from './admin/employees/employees.component';
-import { MedicationComponent } from './admin/medication/medication.component';
+import { MedicationComponent as AdminMedicationComponent } from './admin/medication/medication.component';
+import { MedicationComponent as NurseMedicationComponent } from './nurse/medication/medication.component';
 import { TherapyComponent } from './admin/therapy/therapy.component';
 import { AcademicComponent } from './admin/academic/academic.component';
 import { HttpClient } from '@angular/common/http';
@@ -60,9 +62,18 @@ import { LessonPlanDetailsComponent } from './teacher/lesson-plan/lesson-plan-de
 import { FeedbackComponent } from './guardian/feedback/feedback.component';
 import { EquipmentissueComponent } from './guardian/equipmentissue/equipmentissue.component';
 import { EquipmentComponent } from './admin/equipment/equipment.component';
-import { OrderComponent as EquipmentOrderComponent } from './admin/equipment/order/order.component';
+import { OrderComponent  } from './admin/equipment/order/order.component';
 import { EquipmentModalComponent } from './admin/equipment/equipment-modal/equipment-modal.component';
-import { MedicationModalComponent } from './admin/medication/medication-modal/medication-modal.component';
+import { MedicationModalComponent as AdminMedicationModalComponent } from './admin/medication/medication-modal/medication-modal.component';
+import { MedicationModalComponent as NurseMedicationModalComponent } from './nurse/medication/medication-modal/medication-modal.component';
+import { LearnermedicationComponent } from './nurse/medication/learnermedication/learnermedication.component';
+import { OrderListComponent } from './admin/equipment/order/order-list/order-list.component';
+import { LearnerPrescriptionNotesComponent } from './nurse/medication/learner-prescription-notes/learner-prescription-notes.component';
+import { ArchiveComponent } from './admin/archive/archive.component';
+import { ReportComponent as AdminReportComponent } from './admin/report/report.component';
+import { PrescriptionNotesComponent } from './guardian/prescription-notes/prescription-notes.component';
+import { LearnerRoutineComponent } from './guardian/learner-routine/learner-routine.component';
+import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-levels/learner-medication-levels.component';
 
 
 @NgModule({
@@ -87,7 +98,8 @@ import { MedicationModalComponent } from './admin/medication/medication-modal/me
     LoginComponent,
     LearnersComponent,
     EmployeesComponent,
-    MedicationComponent,
+    AdminMedicationComponent,
+    NurseMedicationComponent,
     TherapyComponent,
     AcademicComponent,
     AddlearnerComponent,
@@ -110,9 +122,18 @@ import { MedicationModalComponent } from './admin/medication/medication-modal/me
     FeedbackComponent,
     EquipmentissueComponent,
     EquipmentComponent,
-    EquipmentOrderComponent,
+    OrderComponent,
     EquipmentModalComponent,
-    MedicationModalComponent,
+    AdminMedicationModalComponent,
+    NurseMedicationModalComponent,
+    LearnermedicationComponent,
+    OrderListComponent,
+    LearnerPrescriptionNotesComponent,
+    ArchiveComponent,
+    AdminReportComponent,
+    PrescriptionNotesComponent,
+    LearnerRoutineComponent,
+    LearnerMedicationLevelsComponent,
    
   ],
   imports: [
@@ -127,7 +148,8 @@ import { MedicationModalComponent } from './admin/medication/medication-modal/me
     MatButtonModule, 
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
     HttpClientModule,
-    NgbModule
+    NgbModule,
+    NgChartsModule
   ],
   providers: [
     provideClientHydration(withEventReplay()),

@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <h4 class="mb-3">Medication Stock Levels</h4>
+
+  <table class="table table-striped table-bordered">
+    <thead class="table-light">
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Quantity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let med of medicationLevels">
+        <td>{{ med.medicationName }}</td>
+        <td>{{ med.medicationType }}</td>
+        <td [ngClass]="getLevelClass(med.quantityAvailable)">
+          {{ med.quantityAvailable }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Optional Chart -->
+  <div class="mt-5">
+    <h5>Visual View</h5>
+    <canvas baseChart
+  [data]="chartData"
+  [type]="'bar'"
+  height="150">
+</canvas>
+
+  </div>
+</div>

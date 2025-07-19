@@ -1,4 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+
+interface NavItem {
+  route: string;
+  label: string;
+  icon: string;
+}
 
 @Component({
   selector: 'nurse-layout',
@@ -6,6 +13,85 @@ import { Component } from '@angular/core';
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss'
 })
-export class LayoutComponent {
+export class LayoutComponent implements OnInit {
+  activeRoute: string; // Set the default active route
+  userRole: string = 'role';
+  userName: string = 'Username';
+  sidebarOpen = false;
 
+  navItems: NavItem[] = [
+    { route: 'dashboard', label: 'Dashboard', icon: 'fa fa-tachometer-alt' },
+   
+     { route: 'learners/:id/prescription-notes', label: 'Prescription', icon: 'fa-solid fa-crutch' },
+    { route: 'medication', label: 'Medication', icon: 'fa-solid fa-pills' },
+    
+    { route: 'report', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
+  ];
+
+  notificationCount = 2;
+  notifications = [
+    {
+      date: 'March 12, 2025',
+      text: 'A new monthly report is ready to download!'
+    },
+    {
+      date: 'June 2, 2025',
+      text: 'New maintanence request!'
+    }
+  ];
+
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute // Inject ActivatedRoute
+  ) {
+    const url = this.router.url.replace('/nurse/', '').split('/')[0];
+    const found = this.navItems.find(item => url.startsWith(item.route));
+    this.activeRoute = found ? found.route : 'dashboard';
+  }
+
+  ngOnInit() {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        const url = this.router.url.replace('/nurse/', '').split('/')[0];
+        const found = this.navItems.find(item => url.startsWith(item.route));
+        if (found) this.activeRoute = found.route;
+      }
+      const userString = localStorage.getItem('loggedemployee');
+      if (userString) {
+        const user: any = JSON.parse(userString);
+        this.userName = user.firstName;
+        this.userRole = user.userRoles?.[0]?.role?.roleName || '';
+      }
+    });
+  }
+
+  navigateTo(route: string) {
+    this.activeRoute = route;
+    this.router.navigate([route], { relativeTo: this.route });
+  }
+
+  // For curved highlight
+  isAboveActive(route: string): boolean {
+    const idx = this.navItems.findIndex(i => i.route === route);
+    const activeIdx = this.navItems.findIndex(i => i.route === this.activeRoute);
+    return idx === activeIdx - 1;
+  }
+  isBelowActive(route: string): boolean {
+    const idx = this.navItems.findIndex(i => i.route === route);
+    const activeIdx = this.navItems.findIndex(i => i.route === this.activeRoute);
+    return idx === activeIdx + 1;
+  }
+
+  getPageTitle(): string {
+    const found = this.navItems.find(i => i.route === this.activeRoute);
+    return found ? found.label : 'Dashboard';
+  }
+
+  logout(): void {
+  localStorage.removeItem('loggedemployee');
+  localStorage.removeItem('jwt');
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+    this.router.navigate(['home']);
+  }
 }

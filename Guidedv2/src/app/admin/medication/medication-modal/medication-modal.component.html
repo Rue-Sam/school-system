@@ -1,1 +1,38 @@
-<p>medication-modal works!</p>
+<h2 mat-dialog-title>{{ isEditMode ? 'Update Medication' : 'Add Medication' }}</h2>
+
+<form [formGroup]="medicationForm" (ngSubmit)="onSubmit()" class="p-3">
+  <div class="mb-3">
+    <label class="form-label">Medication Name</label>
+    <input type="text" class="form-control" formControlName="medicationName" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea class="form-control" formControlName="description"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Dosage</label>
+    <input type="text" class="form-control" formControlName="dosage" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Medication Type</label>
+    <select class="form-select" formControlName="medicationType">
+      <option value="" disabled selected>Select type</option>
+      <option *ngFor="let type of medicationTypes" [value]="type">{{ type }}</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Initial Stock Count</label>
+    <input type="number" class="form-control" formControlName="initialStockCount" />
+  </div>
+
+  <div class="mt-4 d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+    <button type="submit" class="btn btn-primary" [disabled]="medicationForm.invalid">
+      {{ isEditMode ? 'Update' : 'Create' }}
+    </button>
+  </div>
+</form>

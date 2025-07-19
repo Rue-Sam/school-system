@@ -1,0 +1,81 @@
+<div class="container mt-5">
+  <div class="card shadow-sm p-4 mb-4">
+    <h3 class="mb-3">Equipment Orders</h3>
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Order ID</th>
+          <th>Supplier</th>
+          <th>Status</th>
+          <th>Update</th>
+          <th>Delivery</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of equipmentOrders">
+          <td>{{ order.orderId }}</td>
+          <td>{{ order.supplierName || 'N/A' }}</td>
+          <td><span class="badge bg-secondary">{{ order.status }}</span></td>
+          <td>
+            <select class="form-select"
+                    [value]="order.status"
+                    (change)="updateStatus(order.orderId, getSelectValue($event))">
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn btn-success btn-sm"
+                    *ngIf="order.status !== 'Delivered'"
+                    (click)="confirmDelivery(order.orderId)">
+              Confirm Delivery
+            </button>
+            <span *ngIf="order.status === 'Delivered'" class="badge bg-success">Delivered</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card shadow-sm p-4">
+    <h3 class="mb-3">Medication Orders</h3>
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Order ID</th>
+          <th>Supplier</th>
+          <th>Status</th>
+          <th>Update</th>
+          <th>Delivery</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of medicationOrders">
+          <td>{{ order.orderId }}</td>
+          <td>{{ order.supplierName || 'N/A' }}</td>
+          <td><span class="badge bg-secondary">{{ order.status }}</span></td>
+          <td>
+            <select class="form-select"
+                    [value]="order.status"
+                    (change)="updateStatus(order.orderId, getSelectValue($event))">
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </td>
+          <td>
+            <button class="btn btn-success btn-sm"
+                    *ngIf="order.status !== 'Delivered'"
+                    (click)="confirmDelivery(order.orderId)">
+              Confirm Delivery
+            </button>
+            <span *ngIf="order.status === 'Delivered'" class="badge bg-success">Delivered</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
