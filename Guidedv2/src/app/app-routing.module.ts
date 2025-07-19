@@ -64,6 +64,7 @@ import { PrescriptionNotesComponent } from './guardian/prescription-notes/prescr
 import { LearnerRoutineComponent } from './guardian/learner-routine/learner-routine.component';
 import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-levels/learner-medication-levels.component';
 import { MedicationReportComponent } from './reports/medication-report/medication-report.component';
+import { ClassComponent } from './admin/academic/class/class.component';
 
 
 
@@ -92,12 +93,17 @@ const routes: Routes = [
       { path: 'medication', component: AdminMedicationComponent }, // Medication component in admin
       { path: 'therapy', component: AdminTherapyComponent }, // Therapy component in admin
       { path: 'academic', component: AdminAcademicComponent }, // Academic component in admin
+      { path: 'academic/class', component: ClassComponent }, // Class component in admin
       { path: 'equipment', component: EquipmentComponent }, // Equipment component in admin
       { path: 'order/:orderType', component: OrderComponent }, // Order equipment component in admin
       { path: 'equipment/order/order-list', component: EquipmentOrderListComponent }, // Order list component in admin
       { path: 'archive', component: ArchiveComponent }, // Archive component in admin
       { path: 'reports', component: AdminReportComponent }, // Reports component in admin
       { path: 'reports/medication', component: MedicationReportComponent },
+      {
+    path: 'learners/assign/:classId',
+    component: AdminLearnerComponent
+  },
       
 
     ]

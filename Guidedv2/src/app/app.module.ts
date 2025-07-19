@@ -14,6 +14,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { NgChartsModule } from 'ng2-charts';
+import { CommonModule } from '@angular/common';
 
 
 
@@ -76,6 +77,7 @@ import { LearnerRoutineComponent } from './guardian/learner-routine/learner-rout
 import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-levels/learner-medication-levels.component';
 import { MedicationReportComponent } from './reports/medication-report/medication-report.component';
 import { ReportComponent } from './guardian/report/report.component';
+import { ClassComponent } from './admin/academic/class/class.component';
 
 
 @NgModule({
@@ -138,6 +140,7 @@ import { ReportComponent } from './guardian/report/report.component';
     LearnerMedicationLevelsComponent,
     MedicationReportComponent,
     ReportComponent,
+    ClassComponent,
    
   ],
   imports: [
@@ -153,7 +156,8 @@ import { ReportComponent } from './guardian/report/report.component';
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
     HttpClientModule,
     NgbModule,
-    NgChartsModule
+    NgChartsModule,
+    CommonModule
   ],
   providers: [
     provideClientHydration(withEventReplay()),

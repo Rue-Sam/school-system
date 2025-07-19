@@ -1,0 +1,310 @@
+<!-- src/app/Admin-Dash/a-academics/a-academicclass/a-academicclass.component.html -->
+
+  <!-- Sidebar -->
+ 
+
+  <!-- Main Content -->
+  <div class="main-content">
+   
+
+    <div class="learners-container">
+      <!-- Filter & Search Row -->
+      <div class="search-filter-row">
+        <input
+          [(ngModel)]="searchTerm"
+          placeholder="Search by class name"
+          class="search-input"
+        />
+        <button (click)="applyFilter()" class="filter-btn">Apply</button>
+        <button (click)="resetFilters()" class="reset-btn">Reset</button>
+
+        <div class="action-buttons-container">
+          <button class="add-learner-btn" routerLink="/a-academicclass-add">
+            Add Class
+          </button>
+
+          <div class="icon-button-group">
+            <div class="icon-button">
+              <button
+                title="Update Class"
+                (click)="startEdit(selectedClass)"
+                [disabled]="!selectedClass"
+              >
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <span class="icon-label">Update</span>
+            </div>
+            <div class="icon-button">
+              <button
+                title="Assign Learner"
+                (click)="assignLearner(selectedClass!.id)"
+                [disabled]="!selectedClass"
+              >
+                <i class="fa-solid fa-user-graduate"></i>
+              </button>
+              <span class="icon-label">Learner</span>
+            </div>
+            <div class="icon-button">
+              <button
+                title="Assign Teacher"
+                (click)="selectedClass && openAssignTeacherModal(selectedClass.id)"
+                [disabled]="!selectedClass"
+              >
+                <i class="fa-solid fa-user-tie"></i>
+              </button>
+              <span class="icon-label">Teacher</span>
+            </div>
+            <div class="icon-button">
+                 <!-- Assign OT button -->
+<button (click)="openAssignOtModal(selectedClass!.id)"
+        [disabled]="!selectedClass">
+  <i class="fa-solid fa-hand-holding-heart"></i> Assign OT
+</button>
+             
+              <span class="icon-label">OT</span>
+            </div>
+            <div class="icon-button">
+              <!-- Speech Therapist -->
+<button
+  title="Assign ST"
+  (click)="openAssignStModal(selectedClass!.id)"
+  [disabled]="!selectedClass">
+  <i class="fa-solid fa-comment-medical"></i> ST
+</button>
+              <span class="icon-label">ST</span>
+            </div>
+            <div class="icon-button">
+             <!-- Physical Therapist -->
+<button
+  title="Assign PT"
+  (click)="openAssignPtModal(selectedClass!.id)"
+  [disabled]="!selectedClass">
+  <i class="fa-solid fa-dumbbell"></i> PT
+</button>
+              <span class="icon-label">PT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Dropdown Filter (e.g. by grade) -->
+      <!--<div class="filter-dropdowns">
+        <select [(ngModel)]="selectedGradeId" (change)="applyFilter()">
+          <option value="">All Grades</option>
+          <option *ngFor="let g of grades" [value]="g.gradeId">{{ g.name }}</option>
+        </select>
+      </div> -->
+
+      <!-- Selected Info -->
+      <div *ngIf="selectedClass" class="selected-info">
+        Selected Class: {{ selectedClass.name }}
+      </div>
+     
+      <!-- Classes Table -->
+      <table class="learner-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Grade ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let c of pagedClasses"
+            (click)="toggleClassSelection(c)"
+            [class.selected]="c === selectedClass"
+          >
+            <td>{{ c.name }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.gradeId }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-controls">
+        <label for="pageSize">Show</label>
+        <select
+          [(ngModel)]="pageSize"
+          (change)="updatePagedClasses()"
+          id="pageSize"
+        >
+          <option *ngFor="let size of [10, 15, 20]" [value]="size">
+            {{ size }}
+          </option>
+        </select>
+      </div>
+
+      <div class="pagination-buttons">
+        <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">
+          ‹
+        </button>
+        <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
+          <button
+            (click)="goToPage(i + 1)"
+            [class.active]="currentPage === i + 1"
+          >
+            {{ i + 1 }}
+          </button>
+        </ng-container>
+        <button
+          (click)="goToPage(currentPage + 1)"
+          [disabled]="currentPage === totalPages"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+     <!-- ——— Inline Edit Form ——— -->
+    <form
+      *ngIf="editing"
+      class="card mb-4"
+      (ngSubmit)="updateClass()"
+    >
+      <h3>Edit Class #{{ editClass.id }}</h3>
+
+      <div class="form-group">
+        <label>Name</label>
+        <input
+          [(ngModel)]="editClass.name"
+          name="editName"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <input
+          [(ngModel)]="editClass.description"
+          name="editDesc"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Grade ID</label>
+        <input
+          [(ngModel)]="editClass.gradeId"
+          name="editGrade"
+          type="number"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-success" type="submit">Save</button>
+        <button
+          class="btn btn-secondary ml-2"
+          type="button"
+          (click)="cancelEdit()"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+
+   <!-- wherever your “Assign Teacher” button is: -->
+
+<span class="icon-label">Teacher</span>
+
+
+
+
+
+
+  </div>
+
+<!-- MODAL BACKDROP -->
+<div *ngIf="showTeacherModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
+
+<!-- MODAL WINDOW -->
+<div *ngIf="showTeacherModal"
+     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 20px; width: 400px; z-index: 1051;
+            border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
+  <h3>Assign Teacher to Class #{{ classIdToAssignTeacher }}</h3>
+  
+  <select [(ngModel)]="selectedTeacherId" style="width: 100%; margin: 10px 0;">
+    <option [ngValue]="null">-- Select --</option>
+    <option *ngFor="let t of teachers" [value]="t.userId">
+      {{ t.firstName }} {{ t.lastName }}
+    </option>
+  </select>
+
+  <div style="text-align: right;">
+    <button (click)="cancelAssignTeacher()" style="margin-right: 10px;">Cancel</button>
+    <button (click)="confirmAssignTeacher()" [disabled]="!selectedTeacherId">Confirm</button>
+  </div>
+</div>
+
+
+<!-- ✅ OT Modal -->
+<div *ngIf="showOtModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
+
+<div *ngIf="showOtModal"
+     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 20px; width: 400px; z-index: 1051;
+            border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
+  <h3>Assign OT to Class #{{ classIdToAssignOt }}</h3>
+
+  <select [(ngModel)]="selectedOtId" style="width: 100%; margin: 10px 0;">
+    <option [ngValue]="null">-- Select an Occupational Therapist --</option>
+    <option *ngFor="let t of occupationalList" [value]="t.userId">
+      {{ t.firstName }} {{ t.lastName }} — <em>{{ t.specialisation }}</em>
+    </option>
+  </select>
+
+  <div style="text-align: right;">
+    <button (click)="cancelAssignOt()" style="margin-right: 10px;">Cancel</button>
+    <button (click)="confirmAssignOt()" [disabled]="!selectedOtId">Confirm</button>
+  </div>
+</div>
+
+
+<!-- ✅ Speech Therapist Modal -->
+<div *ngIf="showStModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
+
+<div *ngIf="showStModal"
+     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 20px; width: 400px; z-index: 1051;
+            border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
+  <h3>Assign Speech Therapist to Class #{{ classIdToAssignSt }}</h3>
+
+  <select [(ngModel)]="selectedStId" style="width: 100%; margin: 10px 0;">
+    <option [ngValue]="null">-- Select a Speech Therapist --</option>
+    <option *ngFor="let t of speechList" [value]="t.userId">
+      {{ t.firstName }} {{ t.lastName }} — <em>{{ t.specialisation }}</em>
+    </option>
+  </select>
+
+  <div style="text-align: right;">
+    <button (click)="cancelAssignSt()" style="margin-right: 10px;">Cancel</button>
+    <button (click)="confirmAssignSt()" [disabled]="!selectedStId">Confirm</button>
+  </div>
+</div>
+
+
+<!-- ✅ Physical Therapist Modal -->
+<div *ngIf="showPtModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
+
+<div *ngIf="showPtModal"
+     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 20px; width: 400px; z-index: 1051;
+            border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
+  <h3>Assign Physical Therapist to Class #{{ classIdToAssignPt }}</h3>
+
+  <select [(ngModel)]="selectedPtId" style="width: 100%; margin: 10px 0;">
+    <option [ngValue]="null">-- Select a Physical Therapist --</option>
+    <option *ngFor="let t of physicalList" [value]="t.userId">
+      {{ t.firstName }} {{ t.lastName }} — <em>{{ t.specialisation }}</em>
+    </option>
+  </select>
+
+  <div style="text-align: right;">
+    <button (click)="cancelAssignPt()" style="margin-right: 10px;">Cancel</button>
+    <button (click)="confirmAssignPt()" [disabled]="!selectedPtId">Confirm</button>
+  </div>
+</div>

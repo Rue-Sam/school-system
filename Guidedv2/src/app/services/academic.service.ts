@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { TherapistDto, TeacherDto } from '../models/user';
-import { LessonPlanDto, CreateLessonPlanDto, UpdateLessonPlanDto, Grade, Subject, ClassDto, CreateClassDto, UpdateClassDto, AssignToClassDto } from '../models/academic';
+import { LessonPlanDto, CreateLessonPlanDto, UpdateLessonPlanDto, Grade, SubjectDto, ClassDto, CreateClassDto, UpdateClassDto, AssignToClassDto } from '../models/academic';
 
 @Injectable({
   providedIn: 'root'
@@ -120,19 +120,19 @@ export class AcademicService {
     return this.http.post<Grade>(`${this.api}/grades`, { level });
   }
 
-  getSubjects(): Observable<Subject[]> {
-    return this.http.get<Subject[]>(`${this.api}/subjects`);
+  getSubjects(): Observable<SubjectDto[]> {
+    return this.http.get<SubjectDto[]>(`${this.api}/subjects`);
   }
 
-  getSubject(id: number): Observable<Subject> {
-    return this.http.get<Subject>(`${this.api}/subjects/${id}`);
+  getSubject(id: number): Observable<SubjectDto> {
+    return this.http.get<SubjectDto>(`${this.api}/subjects/${id}`);
   }
 
-  createSubject(s: Omit<Subject, 'id'>): Observable<Subject> {
-    return this.http.post<Subject>(this.api, s);
+  createSubject(s: Omit<SubjectDto, 'id'>): Observable<SubjectDto> {
+    return this.http.post<SubjectDto>(this.api, s);
   }
 
-  updateSubject(s: Subject): Observable<void> {
+  updateSubject(s: SubjectDto): Observable<void> {
     return this.http.put<void>(`${this.api}/subjects/${s.id}`, s);
   }
 }
