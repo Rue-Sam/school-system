@@ -25,15 +25,36 @@ export class OrderListComponent implements OnInit {
       next: (res) => {
         this.orders = res;
 
-        // Separate them
-        this.equipmentOrders = res.filter(o => o.equipmentOrders && o.equipmentOrders.length > 0);
-        this.medicationOrders = res.filter(o => o.medicationOrders && o.medicationOrders.length > 0);
+        // ✅ Updated filtering using item.type
+       this.equipmentOrders = this.orders.filter(order =>
+  order.description?.toLowerCase().includes('equipment') || 
+  order.supplierName?.toLowerCase().includes('equip')
+);
+
+this.medicationOrders = this.orders.filter(order =>
+  order.description?.toLowerCase().includes('medication') || 
+  order.supplierName?.toLowerCase().includes('med')
+);
+
+        console.log('Items in first order:', this.orders[0]?.items);
+
+        this.orders.forEach((order, index) => {
+  console.log(`Order ${index} items:`);
+  order.items?.forEach((item: any) => console.log(item));
+});
+
+
+
+
+
+       
       },
       error: () => {
         Swal.fire('Error', 'Failed to load orders.', 'error');
       }
     });
   }
+
 
   getSelectValue(event: Event): string {
     const target = event.target as HTMLSelectElement;
@@ -47,48 +68,68 @@ export class OrderListComponent implements OnInit {
         Swal.fire('Success', res.message, 'success');
         this.loadOrders();
       },
-      error: () => {
-        Swal.fire('Error', 'Failed to update status.', 'error');
-      }
-    });
-  }
-
-  confirmDelivery(orderId: number): void {
-    const deliveryDate = new Date();
-    const selectedOrder = this.orders.find(o => o.orderId === orderId);
-    if (!selectedOrder) {
-      Swal.fire('Error', 'Order not found.', 'error');
-      return;
-    }
-
-    const items: { itemId: number; quantityDelivered: number }[] = [];
-
-    if (selectedOrder.equipmentOrders) {
-      for (const eq of selectedOrder.equipmentOrders) {
-        items.push({ itemId: eq.equipmentId, quantityDelivered: eq.quantity });
-      }
-    }
-
-    if (selectedOrder.medicationOrders) {
-      for (const med of selectedOrder.medicationOrders) {
-        items.push({ itemId: med.medicationId, quantityDelivered: med.quantity });
-      }
-    }
-
-    const dto: ConfirmDeliveryDto = {
-      orderId: orderId,
-      deliveryDate,
-      items
-    };
-
-    this.equipmentService.confirmUnifiedDelivery(dto).subscribe({
-      next: (res) => {
-        Swal.fire('Success', res.message || 'Delivery confirmed!', 'success');
-        this.loadOrders();
-      },
       error: (err) => {
-        Swal.fire('Error', err.error || 'Failed to confirm delivery.', 'error');
-      }
+  const errorMessage = typeof err.error === 'string'
+    ? err.error
+    : err.error?.message || 'Failed to confirm delivery.';
+
+  Swal.fire('Error', errorMessage, 'error');
+}
+
     });
   }
+
+ confirmDelivery(orderId: number): void {
+  const deliveryDate = new Date();
+  const selectedOrder = this.orders.find(o => o.orderId === orderId);
+
+  if (!selectedOrder) {
+    Swal.fire('Error', 'Order not found.', 'error');
+    return;
+  }
+
+  // ✅ Correct structure: itemId is explicitly included
+  const deliveredItems: { itemId: number; quantityDelivered: number; type: string }[] = [];
+
+  if (selectedOrder.items && selectedOrder.items.length > 0) {
+    for (const item of selectedOrder.items) {
+      if (!item.itemId || !item.type) {
+        console.warn('Invalid item structure:', item);
+        continue;
+      }
+
+      deliveredItems.push({
+        itemId: item.itemId, // This must exist
+        quantityDelivered: item.quantity || 0,
+        type: item.type?.toLowerCase() || ''
+      });
+    }
+  }
+
+  if (deliveredItems.length === 0) {
+    Swal.fire('Warning', 'No valid items found for delivery.', 'warning');
+    return;
+  }
+
+  const dto = {
+    orderId,
+    deliveryDate,
+    deliveredItems
+  };
+
+  this.equipmentService.confirmUnifiedDelivery(dto).subscribe({
+    next: (res) => {
+      Swal.fire('Success', res.message || 'Delivery confirmed!', 'success');
+      this.loadOrders();
+    },
+    error: (err) => {
+      console.error('Delivery confirm error:', err);
+      Swal.fire('Error', err.error?.message || 'Failed to confirm delivery.', 'error');
+    }
+  });
+
+  console.log('DTO sent:', JSON.stringify(dto, null, 2));
+}
+
+
 }

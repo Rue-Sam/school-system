@@ -38,6 +38,10 @@ export interface ItemDeliveryDto {
 export interface ConfirmDeliveryDto {
   orderId: number;
   deliveryDate: Date;
-  items: ItemDeliveryDto[];
+ deliveredItems: {
+    itemId: number;
+    quantityDelivered: number;
+    type: string;
+  }[];
 }
 

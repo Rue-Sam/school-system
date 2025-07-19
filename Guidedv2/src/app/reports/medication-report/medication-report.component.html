@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <h4>Medication Report</h4>
+
+  <!-- Filter -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label>Select Type</label>
+      <select class="form-select" [(ngModel)]="selectedType" (change)="loadReport()">
+        <option *ngFor="let type of types" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+      <button class="btn btn-outline-primary" (click)="exportToPDF()">Export to PDF</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Quantity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of medications">
+        <td>{{ m.medicationName }}</td>
+        <td>{{ m.medicationType }}</td>
+        <td>{{ m.quantity }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div>
+    <button class="btn btn-outline-secondary mb-3" (click)="navigateToDashboard()">
+  ← Back to Dashboard
+</button>
+
+  </div>
+</div>

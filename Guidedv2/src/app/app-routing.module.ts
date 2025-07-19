@@ -63,6 +63,7 @@ import { ReportComponent as AdminReportComponent } from './admin/report/report.c
 import { PrescriptionNotesComponent } from './guardian/prescription-notes/prescription-notes.component';
 import { LearnerRoutineComponent } from './guardian/learner-routine/learner-routine.component';
 import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-levels/learner-medication-levels.component';
+import { MedicationReportComponent } from './reports/medication-report/medication-report.component';
 
 
 
@@ -70,6 +71,8 @@ import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-
 const routes: Routes = [
   //landing page
   { path: '', redirectTo: '/home', pathMatch: 'full' }, 
+  { path: 'reports/medication', component: MedicationReportComponent },
+      
   // Define components from admin view here
   {
     path: 'admin',
@@ -94,6 +97,7 @@ const routes: Routes = [
       { path: 'equipment/order/order-list', component: EquipmentOrderListComponent }, // Order list component in admin
       { path: 'archive', component: ArchiveComponent }, // Archive component in admin
       { path: 'reports', component: AdminReportComponent }, // Reports component in admin
+      { path: 'reports/medication', component: MedicationReportComponent },
       
 
     ]
@@ -154,6 +158,7 @@ const routes: Routes = [
       { path: 'prescription-notes', component: PrescriptionNotesComponent }, // Prescription notes component in guardian
       { path: 'learners-routine', component: LearnerRoutineComponent }, // routine  for specific learner
       { path: 'learner-medication-levels', component: LearnerMedicationLevelsComponent }, // Medication levels for specific learner
+      
     ]
   },
   //Define components from maintenance personnel view here
