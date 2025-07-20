@@ -1,0 +1,110 @@
+<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center py-4">
+  <!-- Logo -->
+  <div style="margin-top: 60px;" class="mb-4">
+    <img src="assets/Logo-01.png" alt="GUIDED Logo" style="max-width: 250px; width: 100%;" />
+  </div>
+
+  <!-- Update Consultation Card -->
+  <div class="card shadow-sm w-100" style="max-width: 500px;">
+    <div class="card-body border-0 p-5">
+      <h2 class="text-center mb-2">Update Consultation</h2>
+      <p class="text-center text-muted mb-4">Edit the consultation details below</p>
+
+      <form [formGroup]="form" (ngSubmit)="onUpdate()">
+        <!-- Date -->
+        <div class="mb-3">
+          <label for="date" class="form-label">Available Date</label>
+          <input
+            type="date"
+            id="date"
+            formControlName="availableDate"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <!-- Time -->
+        <div class="mb-3">
+          <label for="time" class="form-label">Available Time</label>
+          <input
+            type="time"
+            id="time"
+            formControlName="availableTime"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <!-- Duration -->
+        <div class="mb-3">
+          <label for="duration" class="form-label">Duration (minutes)</label>
+          <input
+            type="number"
+            id="duration"
+            formControlName="duration"
+            class="form-control"
+            min="1"
+            required
+          />
+        </div>
+
+        <!-- Reason -->
+        <div class="mb-3">
+          <label for="reason" class="form-label">Reason for Consultation</label>
+          <textarea
+            id="reason"
+            formControlName="reasonForConsultation"
+            class="form-control"
+            placeholder="e.g. Occupational therapy, behavioural consultation"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="mb-3">
+          <label for="notes" class="form-label">Additional Notes</label>
+          <textarea
+            id="notes"
+            formControlName="additionalNotes"
+            class="form-control"
+            placeholder="Any important details"
+          ></textarea>
+        </div>
+
+        <!-- Consultation Status -->
+        <div class="mb-3">
+          <label for="status" class="form-label">Consultation Status</label>
+          <select
+            id="status"
+            formControlName="consultStatus"
+            class="form-control"
+            required
+          >
+            <option value="Scheduled">Scheduled</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <!-- Feedback messages -->
+        <div *ngIf="error" class="alert alert-danger py-2 text-center mb-3">
+          {{ error }}
+        </div>
+        <div *ngIf="success" class="alert alert-success py-2 text-center mb-3">
+          {{ success }}
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary w-100 mb-2" [disabled]="form.invalid">
+          Update Consultation
+        </button>
+
+        <!-- Back link -->
+        <div class="text-center">
+          <a routerLink="/consultations" class="text-decoration-none">Back to Consultation List</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

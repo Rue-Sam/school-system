@@ -1,0 +1,136 @@
+<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center py-4">
+
+  <!-- Logo -->
+  <div style="margin-top: 60px;" class="mb-4">
+    <img src="assets/Logo-01.png" alt="GUIDED Logo" style="max-width: 250px; width: 100%;" />
+  </div>
+
+  <!-- Create Consultation Card -->
+  <div class="card shadow-sm w-100" style="max-width: 400px;">
+    <div class="card-body border-0 p-5">
+      <h2 class="text-center mb-2">Schedule Consultation</h2>
+      <p class="text-center text-muted mb-4">Please fill in the consultation details below</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        
+        <!-- Employee ID -->
+        <div class="mb-3">
+          <label for="employeeId" class="form-label">Employee ID</label>
+          <input
+            type="text"
+            id="employeeId"
+            formControlName="employeeId"
+            class="form-control"
+            placeholder="Enter your Employee ID"
+            required
+          />
+        </div>
+
+        <!-- Consultation ID -->
+        <div class="mb-3">
+          <label for="consultationId" class="form-label">Consultation ID</label>
+          <input
+            type="text"
+            id="consultationId"
+            formControlName="consultationId"
+            class="form-control"
+            placeholder="Enter Consultation ID"
+            required
+          />
+        </div>
+
+        <!-- Available Date -->
+        <div class="mb-3">
+          <label for="availableDate" class="form-label">Date</label>
+          <input
+            type="date"
+            id="availableDate"
+            formControlName="availableDate"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <!-- Available Time -->
+        <div class="mb-3">
+          <label for="availableTime" class="form-label">Time</label>
+          <input
+            type="time"
+            id="availableTime"
+            formControlName="availableTime"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <!-- Duration -->
+        <div class="mb-3">
+          <label for="duration" class="form-label">Duration (minutes)</label>
+          <input
+            type="number"
+            id="duration"
+            formControlName="duration"
+            class="form-control"
+            placeholder="Enter duration"
+            required
+          />
+        </div>
+
+        <!-- Reason for Consultation -->
+        <div class="mb-3">
+          <label for="reason" class="form-label">Reason for Consultation</label>
+          <textarea
+            id="reason"
+            formControlName="reason"
+            class="form-control"
+            placeholder="Enter reason"
+            rows="2"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="mb-3">
+          <label for="notes" class="form-label">Additional Notes</label>
+          <textarea
+            id="notes"
+            formControlName="notes"
+            class="form-control"
+            placeholder="Enter any additional notes"
+            rows="2"
+          ></textarea>
+        </div>
+
+        <!-- Consultation Status -->
+        <div class="mb-3">
+          <label for="status" class="form-label">Consultation Status</label>
+          <select id="status" formControlName="status" class="form-control" required>
+            <option value="">Select Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <!-- Success / Error messages -->
+        <div *ngIf="error" class="alert alert-danger py-2 text-center mb-3">
+          {{ error }}
+        </div>
+        <div *ngIf="success" class="alert alert-success py-2 text-center mb-3">
+          {{ success }}
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary w-100 mb-2" [disabled]="form.invalid">
+          Create Consultation
+        </button>
+
+        <!-- Back Link -->
+        <div class="text-center">
+          <a routerLink="/home/dashboard" class="text-decoration-none">Back to Dashboard</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

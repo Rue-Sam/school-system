@@ -1,0 +1,57 @@
+<div class="container mt-5">
+  <h2>Record Consultation Notes</h2>
+  <form (ngSubmit)="onSubmit()" #recordForm="ngForm">
+    
+    <!-- Consultation ID -->
+    <div class="form-group">
+      <label for="consultationId">Consultation ID</label>
+      <input type="text" class="form-control" id="consultationId" name="consultationId" [(ngModel)]="consultation.consultationId" required>
+    </div>
+
+    <!-- Employee ID -->
+    <div class="form-group">
+      <label for="empId">Therapist ID</label>
+      <input type="text" class="form-control" id="empId" name="empId" [(ngModel)]="consultation.empId" required>
+    </div>
+
+    <!-- Learner ID or Name -->
+    <div class="form-group">
+      <label for="learnerId">Learner ID</label>
+      <input type="text" class="form-control" id="learnerId" name="learnerId" [(ngModel)]="consultation.learnerId" required>
+    </div>
+
+    <!-- Therapy Plan ID -->
+    <div class="form-group">
+      <label for="therapyPlanId">Therapy Plan ID</label>
+      <input type="text" class="form-control" id="therapyPlanId" name="therapyPlanId" [(ngModel)]="consultation.therapyPlanId" required>
+    </div>
+
+    <!-- Consultation Date -->
+    <div class="form-group">
+      <label for="date">Consultation Date</label>
+      <input type="date" class="form-control" id="date" name="date" [(ngModel)]="consultation.date" required>
+    </div>
+
+    <!-- Consultation Time -->
+    <div class="form-group">
+      <label for="time">Consultation Time</label>
+      <input type="time" class="form-control" id="time" name="time" [(ngModel)]="consultation.time" required>
+    </div>
+
+    <!-- Exam Results -->
+    <div class="form-group">
+      <label for="examResults">Exam Results</label>
+      <textarea class="form-control" id="examResults" name="examResults" rows="3" [(ngModel)]="consultation.examResults" required></textarea>
+    </div>
+
+    <!-- Recommendations / Follow Up -->
+    <div class="form-group">
+      <label for="recommendations">Recommendations / Follow-up Actions</label>
+      <textarea class="form-control" id="recommendations" name="recommendations" rows="3" [(ngModel)]="consultation.recommendations" required></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-primary mt-3" [disabled]="!recordForm.form.valid">Save Consultation Notes</button>
+  </form>
+</div>
+
