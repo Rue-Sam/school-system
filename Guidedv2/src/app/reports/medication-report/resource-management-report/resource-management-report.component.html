@@ -1,0 +1,58 @@
+<div class="container py-3">
+  <h2>Resource Management Report</h2>
+  <button class="btn btn-primary" (click)="generatePdfReport()">
+    Generate PDF Report
+  </button>
+
+
+  <!-- Equipment Orders Table -->
+  <h5>Equipment Orders</h5>
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Order ID</th>
+        <th>Equipment</th>
+        <th>Supplier</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Order Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of equipmentOrders">
+        <td>{{ o.orderId }}</td>
+        <td>{{ o.equipmentName }}</td>
+        <td>{{ o.supplierName }}</td>
+        <td>{{ o.quantity }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.orderDate | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Stock Counts Table -->
+  <h5 class="mt-4">Equipment Stock Counts</h5>
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Equipment</th>
+        <th>Stock Count</th>
+        <th>Last Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of stockCounts">
+        <td>{{ s.equipmentName }}</td>
+        <td>{{ s.itemCount }}</td>
+        <td>{{ s.lastUpdated | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Back to Dashboard -->
+  <div>
+    <button class="btn btn-outline-secondary mb-3" (click)="navigateToDashboard()">
+      ← Back to Dashboard
+    </button>
+  </div>
+</div>

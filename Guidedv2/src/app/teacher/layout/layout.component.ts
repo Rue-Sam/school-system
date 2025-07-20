@@ -26,7 +26,7 @@ export class LayoutComponent implements OnInit {
     { route: 'IEP', label: 'Individualized Education Plans', icon: 'fa-solid fa-user-tie' },
     { route: 'schedules', label: 'Schedules', icon: 'fa fa-calendar-week' },
     
-    { route: 'archives', label: 'Archives', icon: 'fa-solid fa-box-archive' },
+    //{ route: 'archives', label: 'Archives', icon: 'fa-solid fa-box-archive' },
     { route: 'reports', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
   ];
 
