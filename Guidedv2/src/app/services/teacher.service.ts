@@ -99,6 +99,16 @@ deleteAssessmentSchedule(id: number): Observable<any> {
   return this.http.delete(`${this.baseUrl}/assessmentschedules/${id}`);
 }
 
+getClassesByTeacherId(teacherId: string): Observable<any[]> {
+  return this.http.get<any[]>(`https://localhost:7053/api/Teacher/teacher/${teacherId}`);
+}
+
+getTeacherAssessmentsByDate(teacherId: string, date: string): Observable<any[]> {
+  return this.http.get<any[]>(`https://localhost:7053/api/Teacher/assessment/teacher/${teacherId}/date/${date}`);
+}
+
+
+
 
 
 

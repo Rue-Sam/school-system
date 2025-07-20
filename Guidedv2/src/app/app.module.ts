@@ -78,6 +78,7 @@ import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-
 import { MedicationReportComponent } from './reports/medication-report/medication-report.component';
 import { ReportComponent } from './guardian/report/report.component';
 import { ReportComponent as TeacherReportComponent } from './teacher/report/report.component';
+import { ReportComponent as NurseReportComponent } from './nurse/report/report.component';
 import { ClassComponent } from './admin/academic/class/class.component';
 import { ResourceManagementReportComponent } from './reports/medication-report/resource-management-report/resource-management-report.component';
 import { EquipmentConditionReportComponent } from './reports/medication-report/equipment-condition-report/equipment-condition-report.component';
@@ -147,6 +148,7 @@ import { EquipmentConditionReportComponent } from './reports/medication-report/e
     ResourceManagementReportComponent,
     EquipmentConditionReportComponent,
     TeacherReportComponent,
+    NurseReportComponent
    
   ],
   imports: [

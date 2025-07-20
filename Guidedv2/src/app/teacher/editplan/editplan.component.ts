@@ -26,7 +26,8 @@ export class EditplanComponent implements OnInit {
       planStatus: '',
       subjectId: 0,
       coreConcepts: '',
-      objective: ''
+      objective: '',
+      filepath: '' 
     };
     this.lessonPlanId = Number(this.route.snapshot.paramMap.get('id'));
   }
@@ -43,11 +44,16 @@ export class EditplanComponent implements OnInit {
         planStatus: plan.planStatus,
         subjectId: plan.subjectId,
         coreConcepts: plan.coreConcepts,
-        objective: plan.objective
+        objective: plan.objective,
+        filepath: plan.filepath 
       };
-      this.existingFilePath = plan.filepath;
+      
     });
   }
+  getFileExtension(filePath: string): string {
+  return filePath?.split('.').pop()?.toLowerCase() || '';
+}
+
 
   onFileSelected(event: any) {
     const file = event.target.files[0];
@@ -71,6 +77,7 @@ export class EditplanComponent implements OnInit {
 
   onSubmit(): void {
     const formData = new FormData();
+    formData.append('lessonPlanName', this.form.lessonPlanName);
     formData.append('lessonPlanCategory', this.form.lessonPlanCategory);
     formData.append('startDate', new Date(this.form.startDate).toISOString());
     formData.append('endDate', new Date(this.form.endDate).toISOString());
