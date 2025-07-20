@@ -25,7 +25,7 @@ export class LayoutComponent implements OnInit {
      { route: 'learners/:id/prescription-notes', label: 'Prescription', icon: 'fa-solid fa-crutch' },
     { route: 'medication', label: 'Medication', icon: 'fa-solid fa-pills' },
     
-    { route: 'report', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
+    { route: 'reports', label: 'Reports', icon: 'fa-solid fa-chart-gantt' }
   ];
 
   notificationCount = 2;

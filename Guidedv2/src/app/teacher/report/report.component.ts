@@ -26,7 +26,7 @@ selectedType: string = '';
     { label: 'Generate Medication Report', route: '/reports/medication' },
     //{ label: 'Generate Maintenance Report', route: '/reports/maintenance' },
     { label: 'Generate Equipment Condition Report', route: '/reports/equipment-condition' },
-    { label: 'Generate Resource Management Report', route: '/reports/reports/resource-management' }
+    { label: 'Generate Resource Management Report', route: '/reports/resource-management' }
   ];
 
   navigateTo(route: string): void {

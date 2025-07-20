@@ -1,2 +1,69 @@
-<!-- src/app/teacher-dashboard/teacher-dashboard.component.html -->
-<p> dashbord works</p>
+<div class="container mt-4">
+  <!-- Header -->
+  <h2 class="mb-2">Welcome, {{ teacherName }}</h2>
+  <p class="text-muted">Here is your dashboard overview.</p>
+
+   <!-- Assigned Classes -->
+  <div class="card mb-4">
+    <div class="card-header bg-light">
+      Assigned Classes
+    </div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item" *ngFor="let cls of assignedClasses">
+        {{ cls.className }} — {{ cls.gradeLevel ?? 'Grade N/A' }}
+      </li>
+      <li *ngIf="assignedClasses.length === 0" class="list-group-item text-muted">
+        No classes assigned yet.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Today's Assessments (Read-Only) -->
+<div class="col-lg-6 mt-4">
+  <div class="card p-3 shadow-sm">
+    <h5 class="mb-3">Assessments on {{ selectedDate | date:'MMM dd, yyyy' }}</h5>
+
+    <div *ngFor="let a of selectedDayAssessments" class="border rounded mb-2 p-2">
+      <div class="fw-bold">{{ a.assessmentName }}</div>
+      <div>{{ a.assessmentType }} | {{ a.achievableMark }} marks</div>
+      <div class="text-muted small">{{ a.assessmentDate | date:'shortDate' }}</div>
+    </div>
+
+    <div *ngIf="selectedDayAssessments.length === 0" class="text-muted">
+      No assessments on this day.
+    </div>
+  </div>
+</div>
+
+
+  <!-- Navigation Shortcuts -->
+  <div class="row mb-4">
+    <div class="col-md-4 mb-2">
+      <button class="btn btn-outline-primary w-100" (click)="goTo('/teacher/class-list')">
+        View Class List
+      </button>
+    </div>
+    <div class="col-md-4 mb-2">
+      <button class="btn btn-outline-success w-100" (click)="goTo('/teacher/lesson-plan')">
+        Lesson Plans
+      </button>
+    </div>
+    <div class="col-md-4 mb-2">
+      <button class="btn btn-outline-warning w-100" (click)="goTo('/teacher/IEP')">
+        Manage IEPs
+      </button>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="card">
+    <div class="card-header bg-light">
+      Recent Activity
+    </div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item" *ngFor="let note of recentNotes">
+        {{ note }}
+      </li>
+    </ul>
+  </div>
+</div>

@@ -4,6 +4,17 @@
 
     <form #planForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
       <div class="row g-3">
+        <!-- Lesson Plan Name -->
+<div class="col-md-6">
+  <label for="lessonPlanName" class="form-label">Lesson Plan Name</label>
+  <input
+    id="lessonPlanName"
+    name="lessonPlanName"
+    class="form-control"
+    [(ngModel)]="form.lessonPlanName"
+    required />
+</div>
+
         <!-- Lesson Plan Category -->
         <div class="col-md-6">
           <label for="category" class="form-label">Lesson Plan Category</label>
@@ -98,12 +109,29 @@
         <div class="col-md-12">
           <label class="form-label">Current File</label>
           <div *ngIf="form.filepath; else noFile">
-            <p class="text-muted">Existing File: {{ form.filepath }}</p>
+
+            <!-- File preview based on extension -->
+            <ng-container [ngSwitch]="getFileExtension(form.filepath)">
+              <!-- Images -->
+              <img *ngSwitchCase="'jpg'" [src]="form.filepath" class="img-thumbnail" style="max-width: 200px;" />
+              <img *ngSwitchCase="'jpeg'" [src]="form.filepath" class="img-thumbnail" style="max-width: 200px;" />
+              <img *ngSwitchCase="'png'" [src]="form.filepath" class="img-thumbnail" style="max-width: 200px;" />
+
+              <!-- PDF -->
+              <iframe *ngSwitchCase="'pdf'" [src]="form.filepath" width="100%" height="400px"></iframe>
+
+              <!-- Fallback -->
+              <p *ngSwitchDefault class="text-muted">
+                File: <a [href]="form.filepath" target="_blank">{{ form.filepath }}</a>
+              </p>
+            </ng-container>
           </div>
+
           <ng-template #noFile>
             <p class="text-muted fst-italic">No file previously uploaded.</p>
           </ng-template>
 
+          <!-- Upload input -->
           <label for="file" class="form-label mt-2">Upload New File (Optional)</label>
           <input
             id="file"
@@ -113,6 +141,7 @@
             (change)="onFileSelected($event)" />
         </div>
       </div>
+
 
       <!-- Action Buttons -->
       <div class="mt-4 d-flex justify-content-between">
