@@ -16,15 +16,15 @@ selectedType: string = '';
   ) {}
 
    reportOptions = [
-    { label: 'Generate Attendance Report', route: '/reports/attendance' },
-    { label: 'Generate Learners Academic Progress Report', route: '/reports/academic-progress' },
-    { label: 'Generate Physical Therapy Report', route: '/reports/physical-therapy' },
-    { label: 'Generate Speech Therapy Report', route: '/reports/speech-therapy' },
-    { label: 'Generate Occupational Therapy Report', route: '/reports/occupational-therapy' },
-    { label: 'Generate Overall Learner Therapy progress Report', route: '/reports/therapy-summary' },
-    { label: 'Generate Overall Learner Progress Report', route: '/reports/learner-summary' },
+    //{ label: 'Generate Attendance Report', route: '/reports/attendance' },
+    //{ label: 'Generate Learners Academic Progress Report', route: '/reports/academic-progress' },
+    //{ label: 'Generate Physical Therapy Report', route: '/reports/physical-therapy' },
+    //{ label: 'Generate Speech Therapy Report', route: '/reports/speech-therapy' },
+    //{ label: 'Generate Occupational Therapy Report', route: '/reports/occupational-therapy' },
+    //{ label: 'Generate Overall Learner Therapy progress Report', route: '/reports/therapy-summary' },
+    //{ label: 'Generate Overall Learner Progress Report', route: '/reports/learner-summary' },
     { label: 'Generate Medication Report', route: '/reports/medication' },
-    { label: 'Generate Maintenance Report', route: '/reports/maintenance' },
+    //{ label: 'Generate Maintenance Report', route: '/reports/maintenance' },
     { label: 'Generate Equipment Condition Report', route: '/reports/equipment-condition' },
     { label: 'Generate Resource Management Report', route: '/reports/resource-management' }
   ];

@@ -63,8 +63,15 @@ import { ReportComponent as AdminReportComponent } from './admin/report/report.c
 import { PrescriptionNotesComponent } from './guardian/prescription-notes/prescription-notes.component';
 import { LearnerRoutineComponent } from './guardian/learner-routine/learner-routine.component';
 import { LearnerMedicationLevelsComponent } from './guardian/learner-medication-levels/learner-medication-levels.component';
+
 import { MedicationReportComponent } from './reports/medication-report/medication-report.component';
+import { ResourceManagementReportComponent } from './reports/medication-report/resource-management-report/resource-management-report.component';
+import { EquipmentConditionReportComponent } from './reports/medication-report/equipment-condition-report/equipment-condition-report.component';
+
 import { ClassComponent } from './admin/academic/class/class.component';
+import { ReportComponent as GuardianReportComponent } from './guardian/report/report.component';
+import { ReportComponent as NurseReportComponent } from './nurse/report/report.component';
+import { ReportComponent as TeacherReportComponent } from './teacher/report/report.component';
 
 
 
@@ -73,6 +80,8 @@ const routes: Routes = [
   //landing page
   { path: '', redirectTo: '/home', pathMatch: 'full' }, 
   { path: 'reports/medication', component: MedicationReportComponent },
+  { path: 'reports/resource-management', component: ResourceManagementReportComponent },
+  { path: 'reports/equipment-condition', component: EquipmentConditionReportComponent },
       
   // Define components from admin view here
   {
@@ -100,6 +109,7 @@ const routes: Routes = [
       { path: 'archive', component: ArchiveComponent }, // Archive component in admin
       { path: 'reports', component: AdminReportComponent }, // Reports component in admin
       { path: 'reports/medication', component: MedicationReportComponent },
+      { path: 'reports/resource-management', component: ResourceManagementReportComponent },
       {
     path: 'learners/assign/:classId',
     component: AdminLearnerComponent
@@ -125,6 +135,7 @@ const routes: Routes = [
       { path: 'schedules', component: ScheduleComponent }, // Schedule component in teacher
       { path: 'schedulemodal', component: ScheduleModalComponent }, // Schedule modal component in teacher
       { path: 'lesson-plan/details/:id', component: LessonPlanDetailsComponent }, // Lesson plan details component in teacher
+      { path: 'reports', component: TeacherReportComponent }, // Reports component in teacher
 
       
       // Add more teacher routes as needed
@@ -149,6 +160,7 @@ const routes: Routes = [
       { path: 'medication', component: NurseMedicationComponent }, // Learners component in nurse
       { path: 'learners/:id/prescription-notes', component: LearnerPrescriptionNotesComponent },
       { path: 'medication/learner-medication', component: LearnermedicationComponent },
+      { path: 'reports', component: NurseReportComponent }, // Reports component in nurse
 
     ]
   },
@@ -164,6 +176,7 @@ const routes: Routes = [
       { path: 'prescription-notes', component: PrescriptionNotesComponent }, // Prescription notes component in guardian
       { path: 'learners-routine', component: LearnerRoutineComponent }, // routine  for specific learner
       { path: 'learner-medication-levels', component: LearnerMedicationLevelsComponent }, // Medication levels for specific learner
+      { path: 'reports', component: GuardianReportComponent }, // Reports component in guardian
       
     ]
   },

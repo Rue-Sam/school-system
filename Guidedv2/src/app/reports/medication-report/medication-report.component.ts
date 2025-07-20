@@ -43,40 +43,42 @@ export class MedicationReportComponent implements OnInit {
   }
 
  navigateToDashboard() {
-  const userString = localStorage.getItem('loggedemployee');
-  if (!userString) {
+  const employeeString = localStorage.getItem('loggedemployee');
+  const learnerString = localStorage.getItem('loggedlearner');
+
+  if (employeeString) {
+    const user = JSON.parse(employeeString);
+    const role = user.userRoles?.[0]?.role?.roleName?.trim();
+
+    switch (role) {
+      case 'Admin':
+        this.router.navigate(['/admin/dashboard']);
+        break;
+      case 'Nurse':
+        this.router.navigate(['/nurse/dashboard']);
+        break;
+      case 'Guardian':
+        this.router.navigate(['/guardian/dashboard']);
+        break;
+      case 'Therapist':
+        this.router.navigate(['/therapist/dashboard']);
+        break;
+      case 'Teacher':
+        this.router.navigate(['/teacher/dashboard']);
+        break;
+      case 'Maintenance':
+        this.router.navigate(['/maintenance/dashboard']);
+        break;
+      default:
+        console.warn('Unrecognized employee role:', role);
+        this.router.navigate(['/home']);
+    }
+  } else if (learnerString) {
+    this.router.navigate(['/learner/dashboard']);
+  } else {
     this.router.navigate(['/home']);
-    return;
-  }
-
-  const user = JSON.parse(userString);
-  const role = user.userRoles?.[0]?.role?.roleName;
-
-  console.log('Extracted role:', role); // for verification
-
-  switch (role) {
-    case 'Admin':
-      this.router.navigate(['/admin/dashboard']);
-      break;
-    case 'Nurse':
-      this.router.navigate(['/nurse/dashboard']);
-      break;
-    case 'Guardian':
-      this.router.navigate(['/guardian/dashboard']);
-      break;
-    case 'Therapist':
-      this.router.navigate(['/therapist/dashboard']);
-      break;
-    case 'Teacher':
-      this.router.navigate(['/teacher/dashboard']);
-      break;
-    case 'Maintenance':
-      this.router.navigate(['/maintenance/dashboard']);
-      break;
-    default:
-      console.warn('Unrecognized role:', role);
-      this.router.navigate(['/home']);
   }
 }
+
 
 }
