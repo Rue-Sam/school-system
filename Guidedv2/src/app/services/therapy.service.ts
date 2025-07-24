@@ -9,7 +9,7 @@ import { TherapyPlan, DiagnosisDto } from '../models/therapy';
 })
 export class TherapyService {
 
-  private apiUrl = 'https://localhost:7053/api/Therapy';
+  private apiUrl = 'http://192.168.0.164:5000/api/Therapy';
 
   constructor(private http: HttpClient) {}
 

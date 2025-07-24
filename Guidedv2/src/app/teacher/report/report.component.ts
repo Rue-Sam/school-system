@@ -3,7 +3,7 @@ import { ReportService } from '../../services/report.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-report',
+  selector: 'teacher-report',
   standalone: false,
   templateUrl: './report.component.html',
   styleUrl: './report.component.scss'

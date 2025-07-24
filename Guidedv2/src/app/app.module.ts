@@ -5,7 +5,7 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 import { Route } from '@angular/router';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS, provideHttpClient, withFetch } from '@angular/common/http';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -83,6 +83,16 @@ import { ClassComponent } from './admin/academic/class/class.component';
 import { ResourceManagementReportComponent } from './reports/medication-report/resource-management-report/resource-management-report.component';
 import { EquipmentConditionReportComponent } from './reports/medication-report/equipment-condition-report/equipment-condition-report.component';
 
+import { ForgotPasswordComponent } from './home/forgot-password/forgot-password.component';
+import { UpdatePasswordComponent } from './home/update-password/update-password.component';
+import { ConsultationComponent } from './therapist/consultation/consultation.component';
+import { ConNotesComponent } from './therapist/record-con-notes/con-notes.component';
+import { UpdateConsultationComponent } from './therapist/update-consultation/update-consultation.component';
+import { PlanComponent } from './admin/therapy/plan/plan.component';
+import { GradeComponent } from './admin/academic/grade/grade.component';
+import { LessonplanComponent } from './admin/academic/lessonplan/lessonplan.component';
+import { SubjectComponent } from './admin/academic/subject/subject.component';
+
 
 @NgModule({
   declarations: [
@@ -148,7 +158,16 @@ import { EquipmentConditionReportComponent } from './reports/medication-report/e
     ResourceManagementReportComponent,
     EquipmentConditionReportComponent,
     TeacherReportComponent,
-    NurseReportComponent
+    NurseReportComponent,
+    ForgotPasswordComponent,
+    UpdatePasswordComponent,
+    ConsultationComponent,
+    ConNotesComponent,
+    UpdateConsultationComponent,
+    PlanComponent,
+    GradeComponent,
+    LessonplanComponent,
+    SubjectComponent
    
   ],
   imports: [
@@ -169,6 +188,7 @@ import { EquipmentConditionReportComponent } from './reports/medication-report/e
   ],
   providers: [
     provideClientHydration(withEventReplay()),
+    provideHttpClient(withFetch()),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: UserInterceptor,

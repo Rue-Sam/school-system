@@ -23,7 +23,12 @@ import { FileComponent as AdminViewMedicalFile  } from './admin/learners/file/fi
 
 import { MedicationComponent as AdminMedicationComponent } from './admin/medication/medication.component';
 import { MedicationComponent as NurseMedicationComponent } from './nurse/medication/medication.component';
-import { TherapyComponent as AdminTherapyComponent } from './admin/therapy/therapy.component';
+
+import { TherapyComponent as AdminTherapyComponent } from './admin/therapy/therapy.component';  
+import { PlanComponent } from './admin/therapy/plan/plan.component';
+import { AddplanComponent } from './teacher/addplan/addplan.component';
+import { EditplanComponent } from './teacher/editplan/editplan.component';
+
 import { AcademicComponent as AdminAcademicComponent } from './admin/academic/academic.component';
 import { EquipmentComponent } from './admin/equipment/equipment.component';
 import { OrderComponent   } from './admin/equipment/order/order.component';
@@ -31,8 +36,6 @@ import { OrderComponent   } from './admin/equipment/order/order.component';
 import { LayoutComponent as TeacherLayoutComponent } from './teacher/layout/layout.component';
 import { ClassListComponent } from './teacher/class-list/class-list.component';
 import { LessonPlanComponent } from './teacher/lesson-plan/lesson-plan.component';
-import { AddplanComponent } from './teacher/addplan/addplan.component';
-import { EditplanComponent } from './teacher/editplan/editplan.component';
 import { IepComponent } from './teacher/iep/iep.component';
 import { IepaddComponent } from './teacher/iepadd/iepadd.component';
 import { IepeditComponent } from './teacher/iepedit/iepedit.component';
@@ -101,8 +104,11 @@ const routes: Routes = [
         {path: 'editemployee/:id', component: AdminEditEmployee }, // Edit employee component in admin
       { path: 'medication', component: AdminMedicationComponent }, // Medication component in admin
       { path: 'therapy', component: AdminTherapyComponent }, // Therapy component in admin
+        {path: 'therapy/plan', component: PlanComponent }, // Therapy plan component in admin
+        {path: 'therapy/add', component: AddplanComponent }, // Add therapy plan component in admin
+        {path: 'therapy/edit/:id', component: EditplanComponent }, // Edit therapy plan component in admin
       { path: 'academic', component: AdminAcademicComponent }, // Academic component in admin
-      { path: 'academic/class', component: ClassComponent }, // Class component in admin
+        { path: 'academic/class', component: ClassComponent }, // Class component in admin
       { path: 'equipment', component: EquipmentComponent }, // Equipment component in admin
       { path: 'order/:orderType', component: OrderComponent }, // Order equipment component in admin
       { path: 'equipment/order/order-list', component: EquipmentOrderListComponent }, // Order list component in admin

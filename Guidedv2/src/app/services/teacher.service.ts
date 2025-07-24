@@ -7,8 +7,8 @@ import { ClassWithLearners, DashboardCounts, LessonPlanDto, CreateLessonPlanDto,
   providedIn: 'root'
 })
 export class TeacherService {
-private readonly baseUrl = 'https://localhost:7053/api/Teacher';
-private readonly base = 'https://localhost:7053/api/Teacher';
+private readonly baseUrl = 'http://192.168.0.164:5000/api/Teacher';
+private readonly base = 'http://192.168.0.164:5000/api/Teacher';
 
    constructor(private http: HttpClient) {}
 
@@ -100,11 +100,11 @@ deleteAssessmentSchedule(id: number): Observable<any> {
 }
 
 getClassesByTeacherId(teacherId: string): Observable<any[]> {
-  return this.http.get<any[]>(`https://localhost:7053/api/Teacher/teacher/${teacherId}`);
+  return this.http.get<any[]>(`http://localhost:5000/api/Teacher/teacher/${teacherId}`);
 }
 
 getTeacherAssessmentsByDate(teacherId: string, date: string): Observable<any[]> {
-  return this.http.get<any[]>(`https://localhost:7053/api/Teacher/assessment/teacher/${teacherId}/date/${date}`);
+  return this.http.get<any[]>(`http://10.211.55.4:5000/api/Teacher/assessment/teacher/${teacherId}/date/${date}`);
 }
 
 

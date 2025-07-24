@@ -8,7 +8,7 @@ import Swal from 'sweetalert2';
 
 
 @Component({
-  selector: 'app-medication-modal',
+  selector: 'admin-medication-modal',
   standalone: false,
   templateUrl: './medication-modal.component.html',
   styleUrl: './medication-modal.component.scss'

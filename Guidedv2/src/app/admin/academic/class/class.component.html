@@ -1,232 +1,182 @@
-<!-- src/app/Admin-Dash/a-academics/a-academicclass/a-academicclass.component.html -->
-
-  <!-- Sidebar -->
- 
-
-  <!-- Main Content -->
-  <div class="main-content">
-   
-
-    <div class="learners-container">
-      <!-- Filter & Search Row -->
-      <div class="search-filter-row">
-        <input
-          [(ngModel)]="searchTerm"
-          placeholder="Search by class name"
-          class="search-input"
-        />
-        <button (click)="applyFilter()" class="filter-btn">Apply</button>
-        <button (click)="resetFilters()" class="reset-btn">Reset</button>
-
-        <div class="action-buttons-container">
-          <button class="add-learner-btn" routerLink="/a-academicclass-add">
-            Add Class
-          </button>
-
-          <div class="icon-button-group">
-            <div class="icon-button">
-              <button
-                title="Update Class"
-                (click)="startEdit(selectedClass)"
-                [disabled]="!selectedClass"
-              >
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
-              <span class="icon-label">Update</span>
-            </div>
-            <div class="icon-button">
-              <button
-                title="Assign Learner"
-                (click)="assignLearner(selectedClass!.id)"
-                [disabled]="!selectedClass"
-              >
-                <i class="fa-solid fa-user-graduate"></i>
-              </button>
-              <span class="icon-label">Learner</span>
-            </div>
-            <div class="icon-button">
-              <button
-                title="Assign Teacher"
-                (click)="selectedClass && openAssignTeacherModal(selectedClass.id)"
-                [disabled]="!selectedClass"
-              >
-                <i class="fa-solid fa-user-tie"></i>
-              </button>
-              <span class="icon-label">Teacher</span>
-            </div>
-            <div class="icon-button">
-                 <!-- Assign OT button -->
-<button (click)="openAssignOtModal(selectedClass!.id)"
-        [disabled]="!selectedClass">
-  <i class="fa-solid fa-hand-holding-heart"></i> Assign OT
-</button>
-             
-              <span class="icon-label">OT</span>
-            </div>
-            <div class="icon-button">
-              <!-- Speech Therapist -->
-<button
-  title="Assign ST"
-  (click)="openAssignStModal(selectedClass!.id)"
-  [disabled]="!selectedClass">
-  <i class="fa-solid fa-comment-medical"></i> ST
-</button>
-              <span class="icon-label">ST</span>
-            </div>
-            <div class="icon-button">
-             <!-- Physical Therapist -->
-<button
-  title="Assign PT"
-  (click)="openAssignPtModal(selectedClass!.id)"
-  [disabled]="!selectedClass">
-  <i class="fa-solid fa-dumbbell"></i> PT
-</button>
-              <span class="icon-label">PT</span>
-            </div>
-          </div>
+<div class="container-fluid py-3">
+  <!-- Filter Row -->
+  <div class="row align-items-center mb-3">
+    <div class="col-sm-5 col-md-5 g-5 mb-2 mb-md-0">
+      <div class="input-group search-pill">
+        <input [(ngModel)]="searchTerm" type="text" class="form-control rounded-pill ps-4"
+          placeholder="Search by class name, description etc.." (keyup.enter)="applyFilter()">
+        <button class="btn btn-search rounded-circle ms-n5" type="button" (click)="applyFilter()">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <!-- Filter Buttons -->
+      <div class="row g-2 mt-3">
+        <div class="col-auto">
+      <select [(ngModel)]="selectedGrade" class="form-select">
+        <option value="">All Grades</option>
+        <option *ngFor="let g of gradeOptions" [value]="g">{{ g }}</option>
+      </select>
+    </div>
+        <div class="col-auto">
+          <button (click)="applyFilter()" class="btn btn-primary">Apply</button>
+        </div>
+        <div class="col-auto">
+          <button (click)="resetFilters()" class="btn btn-primary">Reset</button>
         </div>
       </div>
+    </div>
 
-      <!-- Optional Dropdown Filter (e.g. by grade) -->
-      <!--<div class="filter-dropdowns">
-        <select [(ngModel)]="selectedGradeId" (change)="applyFilter()">
-          <option value="">All Grades</option>
-          <option *ngFor="let g of grades" [value]="g.gradeId">{{ g.name }}</option>
-        </select>
-      </div> -->
+    <div title="Click a button to perform a class action"
+      class=" col-sm-5 col-md-3 d-flex flex-column align-items-center">
+      <div class="action-btns-section w-100">
 
-      <!-- Selected Info -->
-      <div *ngIf="selectedClass" class="selected-info">
-        Selected Class: {{ selectedClass.name }}
-      </div>
-     
-      <!-- Classes Table -->
-      <table class="learner-table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Grade ID</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            *ngFor="let c of pagedClasses"
-            (click)="toggleClassSelection(c)"
-            [class.selected]="c === selectedClass"
-          >
-            <td>{{ c.name }}</td>
-            <td>{{ c.description }}</td>
-            <td>{{ c.gradeId }}</td>
-          </tr>
-        </tbody>
-      </table>
+        <div class="w-100 text-center mb-1">
+          <h5 class="fw-semibold">Class Actions</h5>
+        </div>
 
-      <!-- Pagination Controls -->
-      <div class="pagination-controls">
-        <label for="pageSize">Show</label>
-        <select
-          [(ngModel)]="pageSize"
-          (change)="updatePagedClasses()"
-          id="pageSize"
-        >
-          <option *ngFor="let size of [10, 15, 20]" [value]="size">
-            {{ size }}
-          </option>
-        </select>
-      </div>
-
-      <div class="pagination-buttons">
-        <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">
-          ‹
-        </button>
-        <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
-          <button
-            (click)="goToPage(i + 1)"
-            [class.active]="currentPage === i + 1"
-          >
-            {{ i + 1 }}
+        <div class="d-flex justify-content-center gap-4 action-btns w-100">
+          <!-- Change this button to call the modal instead of routing -->
+          <button title="Add Class" (click)="openAddClassModal()"
+            class="btn p-0 d-flex flex-column align-items-center">
+            <i class="fa-solid fa-plus fa-2x mb-1"></i>
+            <span>Add</span>
           </button>
-        </ng-container>
-        <button
-          (click)="goToPage(currentPage + 1)"
-          [disabled]="currentPage === totalPages"
-        >
-          ›
-        </button>
+          <button title="Update Class" (click)="startEdit(selectedClass)" [disabled]="!selectedClass"
+            class="btn p-0 d-flex flex-column align-items-center">
+            <i class="fa-solid fa-pen-to-square fa-2x mb-1"></i>
+            <span>Update</span>
+          </button>
+          <button title="Delete Class" (click)="onDelete(selectedClass!)" [disabled]="!selectedClass"
+            class="btn p-0 d-flex flex-column align-items-center">
+            <i class="fa-solid fa-trash fa-2x mb-1"></i>
+            <span>Delete</span>
+          </button>
+        </div>
       </div>
     </div>
-     <!-- ——— Inline Edit Form ——— -->
-    <form
-      *ngIf="editing"
-      class="card mb-4"
-      (ngSubmit)="updateClass()"
-    >
-      <h3>Edit Class #{{ editClass.id }}</h3>
 
-      <div class="form-group">
-        <label>Name</label>
-        <input
-          [(ngModel)]="editClass.name"
-          name="editName"
-          class="form-control"
-          required
-        />
+    <div title="Click a button to assign to selected class"
+      class="col-sm-5 col-md-4 d-flex flex-column align-items-center">
+      <div class="action-btns-section w-100">
+      <div class="w-100 text-center mb-1">
+        <h5 class="fw-semibold">Assign Actions</h5>
       </div>
+      <div class="d-flex justify-content-center gap-4 action-btns w-100">
 
-      <div class="form-group">
-        <label>Description</label>
-        <input
-          [(ngModel)]="editClass.description"
-          name="editDesc"
-          class="form-control"
-        />
-      </div>
-
-      <div class="form-group">
-        <label>Grade ID</label>
-        <input
-          [(ngModel)]="editClass.gradeId"
-          name="editGrade"
-          type="number"
-          class="form-control"
-          required
-        />
-      </div>
-
-      <div class="buttons">
-        <button class="btn btn-success" type="submit">Save</button>
-        <button
-          class="btn btn-secondary ml-2"
-          type="button"
-          (click)="cancelEdit()"
-        >
-          Cancel
+        <button title="Assign OT" (click)="openAssignOtModal(selectedClass!.id)" [disabled]="!selectedClass"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-hand-holding-heart fa-2x mb-1"></i>
+          <span>OT</span>
+        </button>
+        <button title="Assign ST" (click)="openAssignStModal(selectedClass!.id)" [disabled]="!selectedClass"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-comment-medical fa-2x mb-1"></i>
+          <span>ST</span>
+        </button>
+        <button title="Assign PT" (click)="openAssignPtModal(selectedClass!.id)" [disabled]="!selectedClass"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-dumbbell fa-2x mb-1"></i>
+          <span>PT</span>
+        </button>
+        <button title="Assign Learner" (click)="assignLearner(selectedClass!.id)" [disabled]="!selectedClass"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-graduate fa-2x mb-1"></i>
+          <span>Learner</span>
+        </button>
+        <button title="Assign Teacher" (click)="selectedClass && openAssignTeacherModal(selectedClass.id)"
+          [disabled]="!selectedClass" class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-tie fa-2x mb-1"></i>
+          <span>Teacher</span>
         </button>
       </div>
-    </form>
-
-   <!-- wherever your “Assign Teacher” button is: -->
-
-<span class="icon-label">Teacher</span>
-
-
-
-
-
+      </div>
+    </div>
 
   </div>
 
-<!-- MODAL BACKDROP -->
-<div *ngIf="showTeacherModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
 
-<!-- MODAL WINDOW -->
+
+  <!-- Selected Class Info -->
+  <div *ngIf="selectedClass" class="mb-3 mt-2">
+    <strong>Selected Class:</strong> {{ selectedClass.name }}
+  </div>
+
+  <!-- Classes Table -->
+  <div class="d-flex">
+    <table class="table table-hover table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Grade ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of pagedClasses" (click)="toggleClassSelection(c)" [class.table-active]="c === selectedClass">
+          <td>{{ c.name }}</td>
+          <td>{{ c.description }}</td>
+          <td>{{ c.gradeId }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex align-items-center gap-2 mt-3">
+    <label for="pageSize" class="mb-0">Show</label>
+    <select [(ngModel)]="pageSize" (change)="updatePagedClasses()" id="pageSize" class="form-select w-auto">
+      <option *ngFor="let size of [10, 15, 20]" [value]="size">{{ size }}</option>
+    </select>
+  </div>
+
+  <div class="mt-2">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1" class="btn btn-light">&lsaquo;</button>
+    <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
+      <button (click)="goToPage(i + 1)" [class.active]="currentPage === i + 1" class="btn btn-light">
+        {{ i + 1 }}
+      </button>
+    </ng-container>
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages"
+      class="btn btn-light">&rsaquo;</button>
+  </div>
+
+  <!-- Inline Edit Form 
+  <form *ngIf="editing" class="card mb-4 p-3" (ngSubmit)="updateClass()">
+    <h3>Edit Class #{{ editClass.id }}</h3>
+
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input [(ngModel)]="editClass.name" name="editName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input [(ngModel)]="editClass.description" name="editDesc" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Grade ID</label>
+      <input [(ngModel)]="editClass.gradeId" name="editGrade" type="number" class="form-control" required />
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-success" type="submit">Save</button>
+      <button class="btn btn-secondary" type="button" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+</div> -->
+
+<!-- Modals remain the same as your existing implementation 
+-- MODAL BACKDROP --
 <div *ngIf="showTeacherModal"
-     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;">
+</div>
+ MODAL WINDOW --
+<div *ngIf="showTeacherModal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
             background: white; padding: 20px; width: 400px; z-index: 1051;
             border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
   <h3>Assign Teacher to Class #{{ classIdToAssignTeacher }}</h3>
-  
+
   <select [(ngModel)]="selectedTeacherId" style="width: 100%; margin: 10px 0;">
     <option [ngValue]="null">-- Select --</option>
     <option *ngFor="let t of teachers" [value]="t.userId">
@@ -239,13 +189,11 @@
     <button (click)="confirmAssignTeacher()" [disabled]="!selectedTeacherId">Confirm</button>
   </div>
 </div>
-
-
-<!-- ✅ OT Modal -->
-<div *ngIf="showOtModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
-
+ OT Modal --
 <div *ngIf="showOtModal"
-     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;">
+</div>
+<div *ngIf="showOtModal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
             background: white; padding: 20px; width: 400px; z-index: 1051;
             border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
   <h3>Assign OT to Class #{{ classIdToAssignOt }}</h3>
@@ -262,13 +210,11 @@
     <button (click)="confirmAssignOt()" [disabled]="!selectedOtId">Confirm</button>
   </div>
 </div>
-
-
-<!-- ✅ Speech Therapist Modal -->
-<div *ngIf="showStModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
-
+ Speech Therapist Modal --
 <div *ngIf="showStModal"
-     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;">
+</div>
+<div *ngIf="showStModal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
             background: white; padding: 20px; width: 400px; z-index: 1051;
             border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
   <h3>Assign Speech Therapist to Class #{{ classIdToAssignSt }}</h3>
@@ -285,13 +231,11 @@
     <button (click)="confirmAssignSt()" [disabled]="!selectedStId">Confirm</button>
   </div>
 </div>
-
-
-<!-- ✅ Physical Therapist Modal -->
-<div *ngIf="showPtModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;"></div>
-
+ Physical Therapist Modal --
 <div *ngIf="showPtModal"
-     style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1050;">
+</div>
+<div *ngIf="showPtModal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
             background: white; padding: 20px; width: 400px; z-index: 1051;
             border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
   <h3>Assign Physical Therapist to Class #{{ classIdToAssignPt }}</h3>
@@ -307,4 +251,4 @@
     <button (click)="cancelAssignPt()" style="margin-right: 10px;">Cancel</button>
     <button (click)="confirmAssignPt()" [disabled]="!selectedPtId">Confirm</button>
   </div>
-</div>
+</div> -->

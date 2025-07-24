@@ -10,7 +10,7 @@ import { map } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class EmployeeService {
-private apiUrl = 'https://localhost:7053/api/User/employee'; // Adjust to your actual API URL
+private apiUrl = 'http://192.168.0.164:5000/api/User/employee'; // Adjust to your actual API URL
 
   constructor(private http: HttpClient) {}
 
@@ -40,10 +40,17 @@ private apiUrl = 'https://localhost:7053/api/User/employee'; // Adjust to your a
 
   return this.http.post(this.apiUrl, employee, { headers });
 }
+
+addEmployeeWithProfile(employee: CreateEmployeeDto): Observable<Employee> {
+  const token = localStorage.getItem('jwt')!;
+  const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+  return this.http.post<Employee>(this.apiUrl, employee, { headers });
+}
+
 getRoles(): Observable<any[]> {
   const token = localStorage.getItem('jwt');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
-  return this.http.get<any>('https://localhost:7053/api/User/roles', { headers })
+  return this.http.get<any>('http://192.168.0.164:5000/api/User/roles', { headers })
   .pipe(map(res => res?.$values ?? res ?? []));
 
 }
@@ -51,7 +58,7 @@ getRoles(): Observable<any[]> {
 getStatuses(): Observable<any[]> {
    const token = localStorage.getItem('jwt');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
-  return this.http.get<any>('https://localhost:7053/api/User/statuses', { headers })
+  return this.http.get<any>('http://192.168.0.164:5000/api/User/statuses', { headers })
   .pipe(map(res => res?.$values ?? res ?? []));
 }
 

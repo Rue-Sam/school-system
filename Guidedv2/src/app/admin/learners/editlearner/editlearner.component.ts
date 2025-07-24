@@ -70,7 +70,7 @@ constructor(
    cancel() {
     // Add your cancel logic here, e.g., navigate back or reset form
     // Example: window.history.back();
-    this.router.navigate(['learners']);
+    this.router.navigate(['admin/learners']);
   }
 
 }

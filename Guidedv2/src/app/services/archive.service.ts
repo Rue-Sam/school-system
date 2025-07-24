@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ArchiveService {
-  private baseUrl = 'https://localhost:7053/api/Archive';
+  private baseUrl = 'http://192.168.0.164:5000/api/Archive';
 
   constructor(private http: HttpClient) {}
 

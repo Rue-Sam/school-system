@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 })
 export class GuardianService {
 
-  private apiUrl = 'https://localhost:7053/api/Guardian';
+  private apiUrl = 'http://192.168.0.164:5000/api/Guardian';
   constructor(private http: HttpClient) {}
 
   submitFeedback(feedback: Feedback): Observable<any> {
@@ -26,23 +26,23 @@ export class GuardianService {
   }
 
   getNotesByLearner(learnerId: string): Observable<PrescriptionNote[]> {
-  return this.http.get<PrescriptionNote[]>(`https://localhost:7053/api/Guardian/prescription-notes/by-learner/${learnerId}`);
+  return this.http.get<PrescriptionNote[]>(`${this.apiUrl}/prescription-notes/by-learner/${learnerId}`);
 }
 
 addNote(formData: FormData) {
-  return this.http.post('https://localhost:7053/api/Guardian/prescription-note', formData);
+  return this.http.post(`${this.apiUrl}/prescription-note`, formData);
 }
 
 updateNote(id: number, formData: FormData) {
-  return this.http.put(`https://localhost:7053/api/Guardian/prescription-note/${id}`, formData);
+  return this.http.put(`${this.apiUrl}/prescription-note/${id}`, formData);
 }
 
 getRoutineByLearnerId(learnerId: string) {
-  return this.http.get<Routine>(`https://localhost:7053/api/Guardian/learner-routine/${learnerId}`);
+  return this.http.get<Routine>(`${this.apiUrl}/learner-routine/${learnerId}`);
 }
 
 getMedicationLevels(learnerId: string) {
-  return this.http.get<MedicationLevel[]>(`https://localhost:7053/api/guardian/medication-levels/${learnerId}`);
+  return this.http.get<MedicationLevel[]>(`${this.apiUrl}/medication-levels/${learnerId}`);
 }
 
 

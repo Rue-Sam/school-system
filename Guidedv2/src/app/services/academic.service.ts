@@ -9,8 +9,8 @@ import { LessonPlanDto, CreateLessonPlanDto, UpdateLessonPlanDto, Grade, Subject
 })
 
 export class AcademicService {
-  private api = 'https://localhost:7053/api/Academic';
-  private apiUrl = 'https://localhost:7053/api/Teacher';
+  private api = 'http://192.168.0.164:5000/api/Academic';
+  private apiUrl = 'http://192.168.0.164:5000/api/Teacher';
 
   constructor(private http: HttpClient) { }
   private jsonHeaders() {
@@ -44,6 +44,12 @@ export class AcademicService {
 
   createClass(dto: CreateClassDto): Observable<ClassDto> {
     return this.http.post<ClassDto>(`${this.api}/class`, dto, {
+      headers: this.jsonHeaders(),
+    });
+  }
+
+  deleteClass(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.api}/${id}/class`, {
       headers: this.jsonHeaders(),
     });
   }

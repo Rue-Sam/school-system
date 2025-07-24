@@ -11,8 +11,8 @@ import {MedicalFile, CreateFullMedicalFileDto,  MedicalHistory, HospitalisationH
   providedIn: 'root'
 })
 export class LearnerService {
-  private apiUrl = 'https://localhost:7053/api/User/learner';
-  private base = 'https://localhost:7053/api/admin/learners';
+  private apiUrl = 'http://192.168.0.164:5000/api/User/learner';
+  private base = 'http://192.168.0.164:5000/api/admin/learners';
 
   constructor(private http: HttpClient) {}
 
@@ -72,7 +72,7 @@ export class LearnerService {
   dto: { date: string; hospitalDiagnosis: string; description: string }
 ): Observable<HospitalisationHistory> {
   return this.http.post<HospitalisationHistory>(
-    `https://localhost:7053/api/admin/learners/${learnerId}/file/${fileId}/history/${historyId}/hospitalisation`,
+    `http://192.168.0.164:5000/api/admin/learners/${learnerId}/file/${fileId}/history/${historyId}/hospitalisation`,
     dto,
     { headers: this.getHeaders() }
   );
@@ -182,7 +182,7 @@ assignLearnersToClass(classId: number, learnerIds: string[]): Observable<void> {
     const token = localStorage.getItem('jwt')!;
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
     return this.http.post<void>(
-  `https://localhost:7053/api/Academic/class/${classId}/assign-learners`,
+  `http://192.168.0.164:5000/api/Academic/class/${classId}/assign-learners`,
   { learnerIds },
   { headers }
 );

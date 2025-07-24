@@ -2,12 +2,12 @@
     <h2>Add Employee Profile</h2>
 
     <!-- Personal Information Card -->
+    <form #empForm="ngForm" (ngSubmit)="submit()">
     <div class="card shadow">
         <div class="card-header bg-primary text-white rounded-top custom-card-header">
             <h4 class="mb-0 text-white">Personal Information</h4>
         </div>
         <div class="card-body p-4">
-            <form #empForm="ngForm" (ngSubmit)="submit()">
                 <div class="row mb-4 mt-4">
                     <div class="col-md-4 mb-3 mb-md-0">
                         <label class="form-label text-muted">First Name:</label>
@@ -21,7 +21,7 @@
                     </div>
                     <div class="col-md-4 mb-3 mb-md-0">
                         <label class="form-label text-muted">Identity Number:</label>
-                        <input type="text" class="form-control-underline" [(ngModel)]="newEmployee.identityNumber"
+                        <input type="number" class="form-control-underline" [(ngModel)]="newEmployee.identityNumber"
                             name="identityNumber" placeholder="Identity Number" required />
                     </div>
                 </div>
@@ -80,7 +80,7 @@
                             name="qualification" placeholder="Qualification" required />
                     </div>
                 </div>
-            </form>
+            
         </div>
     </div>
 
@@ -92,7 +92,6 @@
             <h4 class="mb-0 text-white">Account Information</h4>
         </div>
         <div class="card-body p-4">
-            <form>
                 <div class="row mb-3">
                     <div class="col-md-4 mb-3 mb-md-0">
                         <label class="form-label text-muted">Username:</label>
@@ -115,7 +114,7 @@
                         <label class="form-label text-muted">Status:</label>
                         <select class="form-control form-select" [(ngModel)]="newEmployee.statusId" name="statusId"
                             required>
-                            <option value="" disabled>Select Status</option>
+                            <option value=0 disabled>Select Status</option>
                             <option *ngFor="let status of statuses" [value]="status.statusId">
                                 {{ status.name }}
                             </option>
@@ -125,14 +124,52 @@
                         <label class="form-label text-muted">Role:</label>
                         <select class="form-control form-select" [(ngModel)]="newEmployee.roleId" name="roleId"
                             required>
-                            <option value="" disabled>Select Role</option>
+                            <option value=0 disabled>Select Role</option>
                             <option *ngFor="let role of roles" [value]="role.roleId">
                                 {{ role.roleName }}
                             </option>
                         </select>
                     </div>
                 </div>
-            </form>
+
+                <!-- Dynamic Role-Based Fields -->
+                <div class="row mb-3" *ngIf="newEmployee.roleId == 1 || newEmployee.roleId == 2 || newEmployee.roleId == 6">
+                    <!-- Admin Position Field -->
+                    <div class="col-md-4 mb-3 mb-md-0" *ngIf="newEmployee.roleId == 1">
+                        <label class="form-label text-muted">Admin Position:</label>
+                        <input type="text" 
+                               class="form-control-underline" 
+                               [(ngModel)]="newEmployee.AdminPosition"
+                               name="adminPosition" 
+                               placeholder="e.g., System Administrator" 
+                               required />
+                    </div>
+
+                    <!-- Teacher Department Field -->
+                    <div class="col-md-4 mb-3 mb-md-0" *ngIf="newEmployee.roleId == 2">
+                        <label class="form-label text-muted">Teacher Department:</label>
+                        <input type="text" 
+                               class="form-control-underline" 
+                               [(ngModel)]="newEmployee.TeacherDepartment"
+                               name="teacherDepartment" 
+                               placeholder="e.g., Mathematics, English" 
+                               required />
+                    </div>
+
+                    <!-- Therapist Specialisation Field -->
+                    <div class="col-md-4 mb-3 mb-md-0" *ngIf="newEmployee.roleId == 6">
+                        <label class="form-label text-muted">Therapist Specialisation:</label>
+                        <select class="form-control form-select" 
+                                [(ngModel)]="newEmployee.TherapistSpecialisation"
+                                name="therapistSpecialisation" 
+                                required>
+                            <option value="" disabled>Select Specialisation</option>
+                            <option value="Occupational">Occupational Therapy</option>
+                            <option value="Speech">Speech Therapy</option>
+                            <option value="Physical">Physical Therapy</option>
+                        </select>
+                    </div>
+                </div>
         </div>
     </div>
 
@@ -143,8 +180,9 @@
         <button type="submit" class="btn m-2 btn-primary px-4" [disabled]="empForm.invalid">
             Add Employee
         </button>
-        <button type="button" class="btn btn-secondary m-2 px-4" (click)="cancel()">
+        <button type="button" class="btn btn-danger m-2 px-4" (click)="cancel()">
             Cancel
         </button>
     </div>
+    </form>
 </div>
