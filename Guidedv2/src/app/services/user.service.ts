@@ -16,7 +16,7 @@ import { EmployeeService } from './employee.service';
 })
 
 export class UserService {
-  private apiUrl = 'http://192.168.0.164:5000/api/User';
+  private apiUrl = 'https://localhost:7053/api/User';
   public userRoles: string[] = [];
 
  

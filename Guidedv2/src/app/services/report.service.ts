@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ReportService {
- private apiUrl = 'http://192.168.0.164:5000/api/Medication/report/inventory/pdf';
+ private apiUrl = 'https://localhost:7053/api/Medication/report/inventory/pdf';
 
   constructor(private http: HttpClient) {}
 
@@ -18,7 +18,7 @@ export class ReportService {
   }
 
   getResourceManagementReportData(): Observable<any> {
-  return this.http.get('http://192.168.0.164:5000/api/Report/resource-management');
+  return this.http.get('https://localhost:7053/api/Report/resource-management');
 }
 
 }

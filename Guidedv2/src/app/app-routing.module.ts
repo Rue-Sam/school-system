@@ -6,6 +6,7 @@ import { HomeComponent } from './home/home/home.component';
 import { LoginComponent } from './home/login/login.component';
 import { AboutComponent } from './home/about/about.component';  
 import { ContactComponent } from './home/contact/contact.component';
+import { ForgotPasswordComponent } from './home/forgot-password/forgot-password.component';
 
 //admin components
 import { LayoutComponent as AdminLayoutComponent } from './admin/layout/layout.component';
@@ -94,17 +95,17 @@ const routes: Routes = [
       {path: '', component: AdminDashboardComponent}, // Default route for admin
       { path: 'dashboard', component: AdminDashboardComponent }, // Dashboard component in admin
       { path: 'learners', component: AdminLearnerComponent }, // Learners component in admin
-        {path: 'learners/addlearner', component: AdminAddLearner }, // Add learner component in admin
-        {path: 'learners/editlearner/:id', component: AdminEditLearner }, // Edit learner component in admin
-        {path: 'learners/:id/file/add', component: AdminAddMedicalFile }, // Add medical file component in admin
-        {path: 'learners/:id/file/edit', component: AdminEditMedicalFile }, // Edit medical file component in admin
-        {path: 'learners/:id/file', component: AdminViewMedicalFile }, // View medical file component in admin
-      { path: 'employees', component: AdminEmployeeComponent }, // Employees component in admin
-        {path: 'employees/addemployee', component: AdminAddEmployee }, // Add employee component in admin
-        {path: 'editemployee/:id', component: AdminEditEmployee }, // Edit employee component in admin
+      {path: 'learners/addlearner', component: AdminAddLearner }, // Add learner component in admin
+      {path: 'learners/editlearner/:id', component: AdminEditLearner }, // Edit learner component in admin
+      {path: 'learners/:id/file/add', component: AdminAddMedicalFile }, // Add medical file component in admin
+      {path: 'learners/:id/file/edit', component: AdminEditMedicalFile }, // Edit medical file component in admin
+      {path: 'learners/:id/file', component: AdminViewMedicalFile }, // View medical file component in admin
+      {path: 'employees', component: AdminEmployeeComponent }, // Employees component in admin
+      {path: 'employees/addemployee', component: AdminAddEmployee }, // Add employee component in admin
+      {path: 'editemployee/:id', component: AdminEditEmployee }, // Edit employee component in admin
       { path: 'medication', component: AdminMedicationComponent }, // Medication component in admin
       { path: 'therapy', component: AdminTherapyComponent }, // Therapy component in admin
-        {path: 'therapy/plan', component: PlanComponent }, // Therapy plan component in admin
+      {path: 'therapy/plan', component: PlanComponent }, // Therapy plan component in admin
         {path: 'therapy/add', component: AddplanComponent }, // Add therapy plan component in admin
         {path: 'therapy/edit/:id', component: EditplanComponent }, // Edit therapy plan component in admin
       { path: 'academic', component: AdminAcademicComponent }, // Academic component in admin
@@ -205,6 +206,7 @@ const routes: Routes = [
       {path: 'login', component: LoginComponent },
       { path: 'about', component: AboutComponent },
       { path: 'contact', component: ContactComponent },
+      {path: 'forgot-password', component: ForgotPasswordComponent }, // Forgot password component
 
     ]
   },

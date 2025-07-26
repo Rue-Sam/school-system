@@ -198,7 +198,13 @@ export class LearnersComponent {
       // Deactivate logic here
     } else if (!learner) alert("Please select a learner.");
   }
-
+   
+  onReactivate(learner: Learner | null) {
+    if (learner && confirm(`Reactivate ${learner.firstName}?`)) {
+      // Reactivate logic here
+    } else if (!learner) alert("Please select a learner.");
+  }
+  
   onDelete(learner: Learner | null) {
     if (learner && confirm(`Delete ${learner.firstName}?`)) {
       // Delete logic here

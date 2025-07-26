@@ -36,7 +36,7 @@ submit(): void {
 
   const email = this.form.value.email;
 
-  this.http.post('https://localhost:7053/api/User/forgot-password', { email })
+  this.http.post('https://localhost:7053/api/User/ForgotPassword', { email })
     .subscribe({
       next: () => {
         this.message = 'If this email is registered, a reset link has been sent.';

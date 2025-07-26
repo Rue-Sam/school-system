@@ -113,6 +113,12 @@ export class EmployeesComponent implements OnInit {
         // Deactivate logic here
       } else if (!employee) alert("Please select a employee.");
     }
+
+    onReactivate(employee: Employee | null) {
+      if (employee && confirm(`Reactivate ${employee.firstName}?`)) {
+        // Reactivate logic here
+      } else if (!employee) alert("Please select a employee.");
+    }
   
     onDelete(employee: Employee | null) {
       if (employee && confirm(`Delete ${employee.firstName}?`)) {

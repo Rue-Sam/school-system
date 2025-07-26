@@ -11,7 +11,7 @@
       </div>
     </div>
     <div class="col-md-3"></div>
-    <div title="Click a button to perform an employee action" class="col-md-3 d-flex flex-column align-items-center action-btns-section">
+    <div title="Click a button to perform an employee action" class="col-md-4 d-flex flex-column align-items-center action-btns-section">
       <div class="w-100 text-center mb-1">
         <h5 class="fw-semibold">Employee Actions</h5>
       </div>
@@ -31,6 +31,13 @@
           <i class="fa-solid fa-user-slash fa-2x mb-1"></i>
           <span>Deactivate</span>
         </button>
+
+        <button title="Reactivate Employee" (click)="onReactivate(selectedEmployee)" [disabled]="!selectedEmployee"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-slash fa-2x mb-1"></i>
+        <span>Reactivate</span>
+        </button>
+
         <button title="Delete Employee" (click)="onDelete(selectedEmployee)" [disabled]="!selectedEmployee"
           class="btn p-0 d-flex flex-column align-items-center">
           <i class="fa-solid fa-user-xmark fa-2x mb-1"></i>
