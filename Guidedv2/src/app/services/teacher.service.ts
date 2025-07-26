@@ -7,8 +7,8 @@ import { ClassWithLearners, DashboardCounts, LessonPlanDto, CreateLessonPlanDto,
   providedIn: 'root'
 })
 export class TeacherService {
-private readonly baseUrl = 'http://192.168.0.164:5000/api/Teacher';
-private readonly base = 'http://192.168.0.164:5000/api/Teacher';
+private readonly baseUrl = 'https://localhost:7053/api/Teacher';
+private readonly base = 'https://localhost:7053/api/Teacher';
 
    constructor(private http: HttpClient) {}
 

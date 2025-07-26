@@ -11,7 +11,7 @@
       </div>
     </div>
     <div class="col-md-3"></div>
-    <div title="Clik a button to perform a learner action" class="col-md-3 d-flex flex-column align-items-center action-btns-section">
+    <div title="Clik a button to perform a learner action" class="col-md-4 d-flex flex-column align-items-center action-btns-section">
       <div class="w-100 text-center mb-1">
         <h5 class="fw-semibold">Learner Actions</h5>
       </div>
@@ -33,6 +33,13 @@
           <i class="fa-solid fa-user-slash fa-2x mb-1"></i>
           <span>Deactivate</span>
         </button>
+
+        <button title="Reactivate Learner" (click)="onReactivate(selectedLearner)" [disabled]="!selectedLearner"
+          class="btn p-0 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-user-slash fa-2x mb-1"></i>
+          <span>Reactivate</span>
+        </button>
+
         <button title="Delete Learner" (click)="onDelete(selectedLearner)" [disabled]="!selectedLearner"
           class="btn p-0 d-flex flex-column align-items-center">
           <i class="fa-solid fa-user-xmark fa-2x mb-1"></i>

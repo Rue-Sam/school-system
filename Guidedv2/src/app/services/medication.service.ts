@@ -10,8 +10,8 @@ import { CreateOrderDto } from '../models/equipment';
 })
 export class MedicationService {
 
-  private apiUrl = 'http://192.168.0.164:5000/api/Medication';
-   private baseUrl = 'http://192.168.0.164:5000/api/Equipment';
+  private apiUrl = 'https://localhost:7053/api/Medication';
+   private baseUrl = 'https://localhost:7053/api/Equipment';
    constructor(private http: HttpClient) {}
 
   getAllMedications(): Observable<Medication[]> {
